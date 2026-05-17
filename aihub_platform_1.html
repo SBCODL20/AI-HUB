@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIHub Assessment Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050a14;--bg2:#0b1220;--bg3:#111827;--bg4:#1a2436;
+  --border:#1e2d45;--border2:#2a3d5a;
+  --text:#e8edf5;--text2:#8899b4;--text3:#4a6080;
+  --accent:#00d4ff;--accent2:#0099bb;--accent3:#003d52;
+  --green:#00ff88;--green2:#00cc6a;--green3:#003d22;
+  --amber:#ffaa00;--amber3:#3d2900;
+  --red:#ff4466;--red3:#3d0015;
+  --purple:#aa66ff;--purple3:#2a003d;
+  --radius:12px;--radius2:8px;--radius3:4px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+  --font:'DM Sans',sans-serif;--fontd:'Syne',sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* UTILITY */
+.hidden{display:none!important}
+.flex{display:flex}
+.flex-col{display:flex;flex-direction:column}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap4{gap:4px}.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}.gap24{gap:24px}
+.w100{width:100%}
+.text-sm{font-size:12px}.text-xs{font-size:11px}
+.text-accent{color:var(--accent)}
+.text-green{color:var(--green)}
+.text-amber{color:var(--amber)}
+.text-red{color:var(--red)}
+.text-muted{color:var(--text2)}
+.bold{font-weight:600}
+.mono{font-family:monospace}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius2);border:none;cursor:pointer;font-family:var(--font);font-size:13px;font-weight:500;transition:all .15s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:#00eeff;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg4);border-color:var(--accent)}
+.btn-danger{background:var(--red3);color:var(--red);border:1px solid var(--red)}
+.btn-danger:hover{background:var(--red);color:#fff}
+.btn-success{background:var(--green3);color:var(--green);border:1px solid var(--green)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-icon{padding:7px;border-radius:var(--radius2);background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--text2);transition:all .15s;display:inline-flex;align-items:center}
+.btn-icon:hover{background:var(--bg4);color:var(--text);border-color:var(--accent)}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-sm{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:12px}
+
+/* INPUTS */
+.inp{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:9px 12px;color:var(--text);font-family:var(--font);font-size:14px;width:100%;outline:none;transition:border .15s}
+.inp:focus{border-color:var(--accent)}
+.inp::placeholder{color:var(--text3)}
+label{font-size:13px;color:var(--text2);display:block;margin-bottom:6px}
+select.inp option{background:var(--bg3);color:var(--text)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-accent{background:rgba(0,212,255,.12);color:var(--accent);border:1px solid rgba(0,212,255,.2)}
+.badge-green{background:rgba(0,255,136,.1);color:var(--green);border:1px solid rgba(0,255,136,.2)}
+.badge-amber{background:rgba(255,170,0,.1);color:var(--amber);border:1px solid rgba(255,170,0,.2)}
+.badge-red{background:rgba(255,68,102,.1);color:var(--red);border:1px solid rgba(255,68,102,.2)}
+.badge-purple{background:rgba(170,102,255,.1);color:var(--purple);border:1px solid rgba(170,102,255,.2)}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--bg3);border-radius:var(--radius2);padding:3px}
+.tab{flex:1;padding:7px 12px;text-align:center;font-size:13px;font-weight:500;border-radius:6px;cursor:pointer;color:var(--text2);transition:all .15s;white-space:nowrap}
+.tab.active{background:var(--bg4);color:var(--text);border:1px solid var(--border2)}
+.tab:hover:not(.active){color:var(--text);background:var(--bg4)}
+
+/* PROGRESS */
+.progress{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.progress-bar{height:100%;border-radius:2px;transition:width .3s}
+
+/* SEPARATOR */
+.sep{height:1px;background:var(--border);margin:16px 0}
+
+/* SECTION PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ==== HOME PAGE ==== */
+#home-page{position:relative;overflow:hidden}
+.home-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,10,20,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.home-logo{font-family:var(--fontd);font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-0.5px}
+.home-logo span{color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-link{font-size:13px;color:var(--text2);cursor:pointer;transition:color .15s;background:none;border:none;font-family:var(--font)}
+.nav-link:hover{color:var(--text)}
+.nav-login-btn{position:relative}
+.login-dropdown{position:absolute;top:calc(100% + 12px);right:0;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:8px;min-width:200px;box-shadow:var(--shadow);display:none;z-index:200}
+.login-dropdown.open{display:block}
+.login-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius2);cursor:pointer;transition:background .15s;font-size:14px}
+.login-item:hover{background:var(--bg4)}
+.login-item-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+
+/* HERO */
+.hero{padding:160px 40px 100px;text-align:center;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;color:var(--accent);margin-bottom:32px}
+.hero-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-family:var(--fontd);font-size:clamp(40px,6vw,80px);font-weight:800;line-height:1.05;letter-spacing:-2px;color:var(--text);margin-bottom:24px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:18px;color:var(--text2);max-width:600px;margin:0 auto 40px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-btn-main{background:var(--accent);color:#000;padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:var(--fontd);letter-spacing:0.5px;transition:all .2s}
+.hero-btn-main:hover{background:#00eeff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,.3)}
+.hero-btn-ghost{background:transparent;color:var(--text);padding:14px 32px;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;border:1px solid var(--border2);font-family:var(--font);transition:all .2s}
+.hero-btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* BG GRID */
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.bg-radial{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:800px;height:800px;background:radial-gradient(ellipse,rgba(0,212,255,.07) 0%,transparent 70%);pointer-events:none}
+
+/* FEATURES */
+.features{padding:80px 40px;max-width:1200px;margin:0 auto}
+.section-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--fontd);font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-1px;margin-bottom:40px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .2s}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.feature-card h3{font-family:var(--fontd);font-size:18px;font-weight:700;margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* STATS BAR */
+.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:0 20px}
+.stat-item:not(:last-child){border-right:1px solid var(--border)}
+.stat-num{font-family:var(--fontd);font-size:42px;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:13px;color:var(--text2);margin-top:6px}
+
+/* ==== AUTH PAGES ==== */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.auth-wrap{width:100%;max-width:420px}
+.auth-logo{font-family:var(--fontd);font-size:20px;font-weight:800;color:var(--accent);text-align:center;margin-bottom:8px}
+.auth-subtitle{text-align:center;font-size:13px;color:var(--text2);margin-bottom:32px}
+.auth-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+.auth-box h2{font-family:var(--fontd);font-size:22px;font-weight:700;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.auth-footer{text-align:center;margin-top:20px;font-size:13px;color:var(--text2)}
+.auth-footer a{color:var(--accent);cursor:pointer;text-decoration:none}
+.otp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.otp-inp{text-align:center;font-size:20px;font-weight:600;padding:12px 4px;letter-spacing:0}
+.otp-timer{font-size:12px;color:var(--text2);text-align:center;margin-bottom:16px}
+.back-link{font-size:13px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:20px}
+.back-link:hover{color:var(--text)}
+
+/* ==== APP LAYOUT ==== */
+.app-layout{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-logo{padding:20px;font-family:var(--fontd);font-size:18px;font-weight:800;color:var(--accent);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sidebar-logo .dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+.sidebar-user{padding:16px 20px;border-bottom:1px solid var(--border)}
+.sidebar-user .name{font-size:14px;font-weight:500}
+.sidebar-user .role{font-size:11px;color:var(--text2);margin-top:2px}
+.sidebar-nav{flex:1;padding:12px 8px;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius2);cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px}
+.nav-item:hover{background:var(--bg4);color:var(--text)}
+.nav-item.active{background:rgba(0,212,255,.1);color:var(--accent);border:1px solid rgba(0,212,255,.15)}
+.nav-item .icon{font-size:16px;width:18px;text-align:center}
+.nav-section{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);padding:8px 12px 4px;margin-top:8px}
+.sidebar-bottom{padding:12px;border-top:1px solid var(--border)}
+.main-area{flex:1;overflow-y:auto;background:var(--bg)}
+.main-header{padding:20px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2);position:sticky;top:0;z-index:10}
+.main-header h1{font-family:var(--fontd);font-size:20px;font-weight:700;letter-spacing:-0.5px}
+.main-content{padding:24px 28px}
+
+/* ==== CONFERENCE DASHBOARD ==== */
+.meeting-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;transition:border-color .15s}
+.meeting-card:hover{border-color:var(--border2)}
+.meeting-info .title{font-size:14px;font-weight:500;margin-bottom:4px}
+.meeting-info .meta{font-size:12px;color:var(--text2);display:flex;gap:16px}
+.enc-badge{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--green);background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);padding:2px 8px;border-radius:20px}
+
+/* VIDEO CALL */
+.video-room{background:#000;height:100%;display:flex;flex-direction:column}
+.video-grid{flex:1;display:grid;gap:4px;padding:8px}
+.video-tile{background:var(--bg3);border-radius:var(--radius2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.video-tile .avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;font-family:var(--fontd)}
+.video-tile .name-tag{position:absolute;bottom:8px;left:8px;font-size:11px;background:rgba(0,0,0,.7);padding:2px 8px;border-radius:4px;display:flex;align-items:center;gap:4px}
+.video-tile .status-dot{width:6px;height:6px;border-radius:50%}
+.video-tile.speaking{border:2px solid var(--accent)}
+.video-tile.self{border:2px solid var(--green)}
+.call-controls{background:rgba(0,0,0,.9);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)}
+.ctrl-btn{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .15s;flex-shrink:0}
+.ctrl-btn.on{background:var(--bg4);color:var(--text)}
+.ctrl-btn.on:hover{background:var(--bg3)}
+.ctrl-btn.off{background:rgba(255,68,102,.2);color:var(--red)}
+.ctrl-btn.end{background:var(--red);color:#fff;width:52px;height:52px}
+.ctrl-btn.record-on{background:rgba(255,68,102,.3);color:var(--red);animation:rec-pulse 1.5s infinite}
+@keyframes rec-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,68,102,.4)}50%{box-shadow:0 0 0 8px rgba(255,68,102,0)}}
+.chat-panel{width:280px;border-left:1px solid var(--border);display:flex;flex-direction:column;background:var(--bg2)}
+.chat-header{padding:14px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px}
+.chat-msg{margin-bottom:12px}
+.chat-msg .sender{font-size:11px;color:var(--text2);margin-bottom:3px}
+.chat-bubble{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:8px 10px;font-size:13px;position:relative}
+.chat-bubble.me{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.2)}
+.enc-icon{position:absolute;top:4px;right:6px;font-size:9px;color:var(--green);opacity:.6}
+.chat-input-row{padding:12px;border-top:1px solid var(--border);display:flex;gap:8px}
+.timer-badge{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:6px 14px;font-size:13px;font-family:monospace;color:var(--accent)}
+.ai-panel{width:260px;border-left:1px solid var(--border);background:var(--bg2);display:flex;flex-direction:column;overflow-y:auto}
+.ai-sense-item{padding:8px 12px;border-bottom:1px solid var(--border)}
+.ai-sense-item .label{font-size:11px;color:var(--text2);margin-bottom:4px;display:flex;justify-content:space-between}
+.conf-layout{display:flex;height:calc(100vh - 64px);overflow:hidden}
+
+/* ==== TRANSLATION ==== */
+.trans-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.trans-textarea{background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font);font-size:15px;width:100%;resize:none;min-height:120px;line-height:1.6}
+.lang-select{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius2);padding:6px 10px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;cursor:pointer}
+.trans-history-item{padding:12px;background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);margin-bottom:8px}
+.trans-history-item .langs{font-size:11px;color:var(--text2);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.trans-history-item .orig{font-size:13px;margin-bottom:4px}
+.trans-history-item .trans{font-size:13px;color:var(--accent)}
+
+/* ==== EXAM ==== */
+.exam-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:12px;cursor:pointer;transition:all .15s}
+.exam-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.exam-card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.question-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.question-num{font-size:12px;color:var(--text2);margin-bottom:8px}
+.question-text{font-size:16px;font-weight:500;margin-bottom:24px;line-height:1.6}
+.option-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius2);margin-bottom:8px;cursor:pointer;transition:all .15s}
+.option-item:hover{border-color:var(--accent);background:rgba(0,212,255,.04)}
+.option-item.selected{border-color:var(--accent);background:rgba(0,212,255,.08)}
+.option-letter{width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.option-item.selected .option-letter{background:var(--accent);border-color:var(--accent);color:#000}
+.exam-timer{font-family:monospace;font-size:18px;font-weight:700;color:var(--amber);background:var(--bg3);border:1px solid var(--amber3);border-radius:var(--radius2);padding:6px 16px}
+
+/* ==== INTERVIEW ==== */
+.interview-layout{display:flex;height:calc(100vh - 64px);overflow:hidden}
+.interview-main{flex:1;display:flex;flex-direction:column;background:#000}
+.interview-sidebar{width:320px;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding:16px}
+.candidate-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.candidate-avatar{width:48px;height:48px;border-radius:50%;background:var(--accent3);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;font-family:var(--fontd);margin-bottom:12px}
+.ai-metric{margin-bottom:8px}
+.ai-metric .label{font-size:11px;color:var(--text2);margin-bottom:3px;display:flex;justify-content:space-between}
+.notes-area{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:10px;color:var(--text);font-family:var(--font);font-size:13px;width:100%;resize:none;outline:none;min-height:100px;line-height:1.5}
+.q-item{padding:10px 12px;background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;transition:all .15s}
+.q-item:hover{border-color:var(--accent)}
+.q-item .q-cat{font-size:10px;color:var(--text2);margin-bottom:3px;display:flex;gap:6px;align-items:center}
+.q-item .q-text{font-size:13px}
+
+/* ==== ADMIN ==== */
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.admin-stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+.admin-stat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.admin-stat.a::after{background:var(--accent)}
+.admin-stat.g::after{background:var(--green)}
+.admin-stat.p::after{background:var(--purple)}
+.admin-stat.y::after{background:var(--amber)}
+.admin-stat .num{font-family:var(--fontd);font-size:32px;font-weight:800;margin-bottom:4px}
+.admin-stat .lbl{font-size:12px;color:var(--text2)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1px;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border)}
+.data-table td{font-size:13px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg3)}
+.api-key-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg3);border-radius:var(--radius2);border:1px solid var(--border);margin-bottom:8px}
+.api-key-name{font-size:14px;font-weight:500;margin-bottom:2px}
+.api-key-val{font-family:monospace;font-size:12px;color:var(--text2)}
+.toggle{width:36px;height:20px;background:var(--bg4);border-radius:10px;position:relative;cursor:pointer;transition:background .15s;border:none;flex-shrink:0}
+.toggle.on{background:var(--green2)}
+.toggle::after{content:'';width:14px;height:14px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:left .15s}
+.toggle.on::after{left:19px}
+.log-item{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.log-item .time{font-family:monospace;font-size:11px;color:var(--text3);min-width:80px}
+.log-item .msg{font-size:12px;color:var(--text2)}
+.log-item .level{font-size:10px;padding:1px 6px;border-radius:3px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:500;backdrop-filter:blur(4px)}
+.modal-overlay.hidden{display:none!important}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:28px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;position:relative}
+.modal h2{font-family:var(--fontd);font-size:18px;font-weight:700;margin-bottom:20px}
+.modal-close{position:absolute;top:16px;right:16px;background:transparent;border:none;color:var(--text2);font-size:18px;cursor:pointer}
+.modal-close:hover{color:var(--text)}
+
+/* PHOTO CAPTURE */
+.photo-frame{background:var(--bg3);border:2px dashed var(--border2);border-radius:var(--radius);height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;margin-bottom:12px}
+.photo-frame:hover{border-color:var(--accent);background:rgba(0,212,255,.04)}
+.photo-frame.captured{border-style:solid;border-color:var(--green)}
+
+/* NOTIFICATION TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:14px 20px;max-width:320px;z-index:1000;transform:translateX(400px);transition:transform .3s;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(0)}
+.toast .t-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.toast .t-msg{font-size:12px;color:var(--text2)}
+.toast.success .t-title{color:var(--green)}
+.toast.error .t-title{color:var(--red)}
+.toast.info .t-title{color:var(--accent)}
+
+/* HIGHLIGHT EFFECT */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .3s ease forwards}
+
+/* SCROLLABLE CONTENT */
+.scroll-content{overflow-y:auto;flex:1}
+
+/* RESPONSIVE adjustments */
+@media(max-width:768px){
+  .admin-stat-grid{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+  .sidebar{width:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="home-page" class="page active">
+  <nav class="home-nav">
+    <div class="home-logo">AI<span>Hub</span></div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="scrollToFeatures()">Features</button>
+      <button class="nav-link" onclick="scrollToStats()">Stats</button>
+      <button class="nav-link" onclick="scrollToSecurity()">Security</button>
+      <button class="nav-link" onclick="scrollToAbout()">About</button>
+      <div class="nav-login-btn">
+        <button class="btn btn-primary" onclick="toggleLoginDropdown()" id="loginBtn">
+          <span>🔐</span> Login
+        </button>
+        <div class="login-dropdown" id="loginDropdown">
+          <div class="login-item" onclick="openAuth('conference')">
+            <div class="login-item-icon" style="background:rgba(0,212,255,.12);color:var(--accent)">📹</div>
+            <div>
+              <div style="font-size:13px;font-weight:500">Conference</div>
+              <div style="font-size:11px;color:var(--text2)">Video meetings & collaboration</div>
+            </div>
+          </div>
+          <div class="login-item" onclick="openAuth('exam')">
+            <div class="login-item-icon" style="background:rgba(170,102,255,.12);color:var(--purple)">📝</div>
+            <div>
+              <div style="font-size:13px;font-weight:500">Online Exam</div>
+              <div style="font-size:11px;color:var(--text2)">Timed assessments</div>
+            </div>
+          </div>
+          <div class="login-item" onclick="openAuth('interview')">
+            <div class="login-item-icon" style="background:rgba(0,255,136,.1);color:var(--green)">🎙️</div>
+            <div>
+              <div style="font-size:13px;font-weight:500">Interview</div>
+              <div style="font-size:11px;color:var(--text2)">Face-to-face assessments</div>
+            </div>
+          </div>
+          <div style="height:1px;background:var(--border);margin:6px 0"></div>
+          <div class="login-item" onclick="openAuth('admin')">
+            <div class="login-item-icon" style="background:rgba(255,170,0,.1);color:var(--amber)">⚙️</div>
+            <div>
+              <div style="font-size:13px;font-weight:500">Admin Panel</div>
+              <div style="font-size:11px;color:var(--text2)">System administration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="bg-grid"></div>
+    <div class="bg-radial"></div>
+    <div style="position:relative;z-index:1">
+      <div class="hero-tag"><span class="hero-dot"></span> AI-Powered Assessment Platform</div>
+      <h1>The Future of<br><span>Secure Collaboration</span></h1>
+      <p>End-to-end encrypted video conferencing, AI-powered interviews, and intelligent online assessments — all in one unified platform.</p>
+      <div class="hero-btns">
+        <button class="hero-btn-main" onclick="openAuth('conference')">Get Started Free</button>
+        <button class="hero-btn-ghost" onclick="scrollToFeatures()">Explore Features</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar" id="stats-section">
+    <div class="stat-item"><div class="stat-num">99.9%</div><div class="stat-label">Platform Uptime</div></div>
+    <div class="stat-item"><div class="stat-num">AES-256</div><div class="stat-label">Encryption Standard</div></div>
+    <div class="stat-item"><div class="stat-num">74</div><div class="stat-label">Languages Supported</div></div>
+    <div class="stat-item"><div class="stat-num">140+</div><div class="stat-label">AI Sense Models</div></div>
+  </div>
+
+  <div class="features" id="features-section">
+    <div class="section-label">Core Capabilities</div>
+    <h2 class="section-title">Everything You Need</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,.1);color:var(--accent)">📹</div>
+        <h3>HD Video Conference</h3>
+        <p>1080p video grid with AI Camera Sense, real-time recording, screen sharing, and WebRTC-secured connections.</p>
+        <div style="margin-top:12px"><span class="badge badge-accent">1080p HD</span> <span class="badge badge-green">WebRTC</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(170,102,255,.1);color:var(--purple)">🌐</div>
+        <h3>Voice Translation</h3>
+        <p>Real-time voice-to-voice translation across 74 languages with Web Speech API and text-to-speech playback.</p>
+        <div style="margin-top:12px"><span class="badge badge-purple">74 Languages</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,255,136,.1);color:var(--green)">📝</div>
+        <h3>Online Exams</h3>
+        <p>Timed assessments with photo ID verification, 75-question banks, PDF/DOCX upload, and instant results.</p>
+        <div style="margin-top:12px"><span class="badge badge-green">75 Questions</span> <span class="badge badge-amber">2h 30m Timer</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,.1);color:var(--accent)">🤝</div>
+        <h3>AI Interviews</h3>
+        <p>Face-to-face HD video interviews with AI confidence scoring, behavioral analysis, and automated report generation.</p>
+        <div style="margin-top:12px"><span class="badge badge-accent">AI Analysis</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,255,136,.1);color:var(--green)">🔒</div>
+        <h3>End-to-End Encryption</h3>
+        <p>AES-256 encryption for all chats, calls, and data transfers. Role-based access control for complete privacy.</p>
+        <div style="margin-top:12px"><span class="badge badge-green">AES-256</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,170,0,.1);color:var(--amber)">⚙️</div>
+        <h3>Admin Control</h3>
+        <p>Full system administration: user management, API key control, real-time logs, CSV exports, and health monitoring.</p>
+        <div style="margin-top:12px"><span class="badge badge-amber">Full Control</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="security-section" style="padding:80px 40px;background:var(--bg2);border-top:1px solid var(--border)">
+    <div style="max-width:900px;margin:0 auto;text-align:center">
+      <div class="section-label">Security Architecture</div>
+      <h2 class="section-title" style="text-align:center">Built for Enterprise Security</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left">
+        <div style="padding:20px;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border)">
+          <div style="font-size:24px;margin-bottom:10px">🔑</div>
+          <div style="font-weight:600;margin-bottom:6px">AES-256 Encryption</div>
+          <div style="font-size:13px;color:var(--text2)">Military-grade encryption for all data at rest and in transit</div>
+        </div>
+        <div style="padding:20px;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border)">
+          <div style="font-size:24px;margin-bottom:10px">👥</div>
+          <div style="font-weight:600;margin-bottom:6px">Role-Based Access</div>
+          <div style="font-size:13px;color:var(--text2)">Admin, Assessor, and Viewer roles with isolated data silos</div>
+        </div>
+        <div style="padding:20px;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border)">
+          <div style="font-size:24px;margin-bottom:10px">📱</div>
+          <div style="font-weight:600;margin-bottom:6px">OTP Verification</div>
+          <div style="font-size:13px;color:var(--text2)">6-digit time-limited OTP for all authentication flows</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-section" style="padding:60px 40px;text-align:center;border-top:1px solid var(--border)">
+    <div style="max-width:600px;margin:0 auto">
+      <div style="font-family:var(--fontd);font-size:20px;font-weight:800;color:var(--accent);margin-bottom:8px">AIHub Assessment Platform</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:24px">Powered by aihubassessment@gmail.com</div>
+      <div style="font-size:13px;color:var(--text3)">© 2024 AIHub. All data encrypted. Version 2.0</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== AUTH PAGES ========== -->
+<div id="auth-page" class="page" style="background:var(--bg)">
+  <div class="auth-page">
+    <div class="auth-wrap">
+      <div class="auth-logo" id="auth-logo-text">AIHub</div>
+      <div class="auth-subtitle" id="auth-module-label">Conference Portal</div>
+
+      <!-- LOGIN FORM -->
+      <div id="auth-login" class="auth-box">
+        <div class="back-link" onclick="goHome()">← Back to Home</div>
+        <h2 id="auth-login-title">Sign In</h2>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="inp" id="loginEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="inp" id="loginPass" placeholder="••••••••">
+          <div id="auth-error" style="color:var(--red);font-size:12px;margin-top:6px;display:none"></div>
+        </div>
+        <button class="btn btn-primary w100" style="justify-content:center;padding:11px" onclick="attemptLogin()">Send OTP & Continue →</button>
+        <div class="auth-footer">
+          Don't have an account? <a onclick="showSignup()">Sign up</a>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="auth-signup" class="auth-box hidden">
+        <div class="back-link" onclick="showLogin()">← Back to Login</div>
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="inp" id="signupName" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="inp" id="signupEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="inp" id="signupPass" placeholder="Min. 8 characters">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" class="inp" id="signupPass2" placeholder="Repeat password">
+        </div>
+        <div id="signup-error" style="color:var(--red);font-size:12px;margin-bottom:12px;display:none"></div>
+        <button class="btn btn-primary w100" style="justify-content:center;padding:11px" onclick="attemptSignup()">Create Account & Get OTP →</button>
+      </div>
+
+      <!-- OTP FORM -->
+      <div id="auth-otp" class="auth-box hidden">
+        <div class="back-link" onclick="showLogin()">← Back to Login</div>
+        <h2>Verify Your Identity</h2>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:20px">Enter the 6-digit OTP sent to <strong id="otp-email-display" style="color:var(--text)"></strong></div>
+        <div class="otp-grid">
+          <input type="text" class="inp otp-inp" maxlength="1" oninput="otpNext(this,0)" id="otp0">
+          <input type="text" class="inp otp-inp" maxlength="1" oninput="otpNext(this,1)" id="otp1">
+          <input type="text" class="inp otp-inp" maxlength="1" oninput="otpNext(this,2)" id="otp2">
+          <input type="text" class="inp otp-inp" maxlength="1" oninput="otpNext(this,3)" id="otp3">
+          <input type="text" class="inp otp-inp" maxlength="1" oninput="otpNext(this,4)" id="otp4">
+          <input type="text" class="inp otp-inp" maxlength="1" oninput="otpNext(this,5)" id="otp5">
+        </div>
+        <div class="otp-timer" id="otp-timer-text">Resend OTP in 60s</div>
+        <div id="otp-error" style="color:var(--red);font-size:12px;margin-bottom:12px;text-align:center;display:none"></div>
+        <button class="btn btn-primary w100" style="justify-content:center;padding:11px" onclick="verifyOTP()">Verify & Enter →</button>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text3)">Demo OTP: <strong style="color:var(--accent);font-family:monospace;letter-spacing:2px" id="demo-otp-hint"></strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONFERENCE APP ========== -->
+<div id="conference-page" class="page">
+  <div class="app-layout">
+    <div class="sidebar">
+      <div class="sidebar-logo"><span class="dot"></span> Conference</div>
+      <div class="sidebar-user">
+        <div class="name" id="conf-username">John Doe</div>
+        <div class="role">Participant</div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <div class="nav-item active" onclick="confTab('dashboard')"><span class="icon">🏠</span> Dashboard</div>
+        <div class="nav-item" onclick="confTab('schedule')"><span class="icon">📅</span> Schedule</div>
+        <div class="nav-item" onclick="confTab('call')"><span class="icon">📹</span> Join / Create</div>
+        <div class="nav-section">Tools</div>
+        <div class="nav-item" onclick="confTab('translate')"><span class="icon">🌐</span> Translation</div>
+        <div class="nav-section">Account</div>
+        <div class="nav-item" onclick="confirmLogout()"><span class="icon">🚪</span> Logout</div>
+      </div>
+    </div>
+    <div class="main-area">
+      <!-- CONF DASHBOARD -->
+      <div id="conf-dashboard">
+        <div class="main-header">
+          <h1>Conference Dashboard</h1>
+          <div class="flex gap8 items-center">
+            <span class="enc-badge">🔒 AES-256 Active</span>
+            <button class="btn btn-primary btn-sm" onclick="openModal('scheduleModal')">+ Schedule Meeting</button>
+          </div>
+        </div>
+        <div class="main-content">
+          <div class="grid4" style="margin-bottom:24px">
+            <div class="card-sm text-center"><div style="font-size:22px;font-weight:700;color:var(--accent)" id="stat-active">3</div><div class="text-sm text-muted">Active Meetings</div></div>
+            <div class="card-sm text-center"><div style="font-size:22px;font-weight:700;color:var(--green)" id="stat-part">24</div><div class="text-sm text-muted">Participants</div></div>
+            <div class="card-sm text-center"><div style="font-size:22px;font-weight:700;color:var(--purple)">99.9%</div><div class="text-sm text-muted">Uptime</div></div>
+            <div class="card-sm text-center"><div style="font-size:22px;font-weight:700;color:var(--amber)">12ms</div><div class="text-sm text-muted">Latency</div></div>
+          </div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="flex justify-between items-center" style="margin-bottom:16px">
+              <h3 style="font-size:15px;font-weight:600">Upcoming Meetings</h3>
+              <button class="btn btn-ghost btn-sm" onclick="confTab('schedule')">View All</button>
+            </div>
+            <div id="meeting-list">
+              <div class="meeting-card">
+                <div class="meeting-info">
+                  <div class="title">Q4 Strategy Review</div>
+                  <div class="meta">
+                    <span>📅 Today, 2:00 PM</span>
+                    <span>👥 8 participants</span>
+                    <span class="enc-badge">🔒 Encrypted</span>
+                  </div>
+                </div>
+                <div class="flex gap8">
+                  <button class="btn btn-ghost btn-sm" onclick="copyLink('MTG-001')">📋 Copy Link</button>
+                  <button class="btn btn-primary btn-sm" onclick="joinCall('MTG-001','Q4 Strategy Review')">Join Now</button>
+                </div>
+              </div>
+              <div class="meeting-card">
+                <div class="meeting-info">
+                  <div class="title">Team Standup</div>
+                  <div class="meta">
+                    <span>📅 Tomorrow, 9:00 AM</span>
+                    <span>👥 5 participants</span>
+                    <span class="enc-badge">🔒 Encrypted</span>
+                  </div>
+                </div>
+                <div class="flex gap8">
+                  <button class="btn btn-ghost btn-sm" onclick="copyLink('MTG-002')">📋 Copy Link</button>
+                  <button class="btn btn-primary btn-sm" onclick="joinCall('MTG-002','Team Standup')">Join Now</button>
+                </div>
+              </div>
+              <div class="meeting-card">
+                <div class="meeting-info">
+                  <div class="title">Product Demo</div>
+                  <div class="meta">
+                    <span>📅 May 19, 3:00 PM</span>
+                    <span>👥 15 participants</span>
+                    <span class="enc-badge">🔒 Encrypted</span>
+                  </div>
+                </div>
+                <div class="flex gap8">
+                  <button class="btn btn-ghost btn-sm" onclick="copyLink('MTG-003')">📋 Copy Link</button>
+                  <button class="btn btn-primary btn-sm" onclick="joinCall('MTG-003','Product Demo')">Join Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONF SCHEDULE -->
+      <div id="conf-schedule" class="hidden">
+        <div class="main-header">
+          <h1>Schedule Meeting</h1>
+          <button class="btn btn-primary btn-sm" onclick="openModal('scheduleModal')">+ New Meeting</button>
+        </div>
+        <div class="main-content">
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:16px">All Scheduled Meetings</h3>
+            <div id="all-meetings-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONF CALL -->
+      <div id="conf-call" class="hidden">
+        <div class="main-header">
+          <h1>Video Conference Room</h1>
+          <div class="flex gap8 items-center">
+            <span class="timer-badge" id="call-timer">00:00:00</span>
+            <span class="badge badge-accent">WebRTC</span>
+            <span class="enc-badge">🔒 AES-256</span>
+          </div>
+        </div>
+        <div class="conf-layout">
+          <div style="flex:1;display:flex;flex-direction:column;background:#000">
+            <div class="video-grid" id="video-grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+              <div class="video-tile speaking" style="background:#0a1525">
+                <div class="avatar" style="background:rgba(0,212,255,.15);color:var(--accent)" id="self-avatar">JD</div>
+                <div class="name-tag"><span class="status-dot" style="background:var(--green)"></span> <span id="self-name-tag">You (HD 1080p)</span></div>
+              </div>
+              <div class="video-tile" style="background:#150a1a">
+                <div class="avatar" style="background:rgba(170,102,255,.15);color:var(--purple)">AR</div>
+                <div class="name-tag"><span class="status-dot" style="background:var(--amber)"></span> Alice Roberts</div>
+              </div>
+              <div class="video-tile" style="background:#0a1508">
+                <div class="avatar" style="background:rgba(0,255,136,.12);color:var(--green)">BM</div>
+                <div class="name-tag"><span class="status-dot" style="background:var(--green)"></span> Bob Martin</div>
+              </div>
+              <div class="video-tile" style="background:#1a1208">
+                <div class="avatar" style="background:rgba(255,170,0,.12);color:var(--amber)">SK</div>
+                <div class="name-tag"><span class="status-dot" style="background:var(--red)"></span> 🔇 Sarah K.</div>
+              </div>
+            </div>
+            <div class="call-controls">
+              <div class="flex gap8 items-center">
+                <span class="text-sm text-muted" id="meeting-title-tag">Conference</span>
+              </div>
+              <div class="flex gap12 items-center">
+                <button class="ctrl-btn on" id="micBtn" onclick="toggleCtrl('mic')" title="Mute/Unmute">🎤</button>
+                <button class="ctrl-btn on" id="camBtn" onclick="toggleCtrl('cam')" title="Camera">📹</button>
+                <button class="ctrl-btn on" id="handBtn" onclick="toggleCtrl('hand')" title="Raise Hand">✋</button>
+                <button class="ctrl-btn on" id="shareBtn" onclick="toggleCtrl('share')" title="Screen Share">🖥️</button>
+                <button class="ctrl-btn on" id="aiCamBtn" onclick="toggleAiCam()" title="AI Camera">🤖</button>
+                <button class="ctrl-btn on" id="recBtn" onclick="toggleRecording()" title="Record">⏺️</button>
+                <button class="ctrl-btn on" onclick="toggleChat()" title="Chat">💬</button>
+                <button class="ctrl-btn end" onclick="endCall()" title="End Call">📵</button>
+              </div>
+              <div class="flex gap8 items-center">
+                <span class="badge badge-green">🔴 LIVE</span>
+                <span class="text-sm text-muted" id="rec-status"></span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-panel" id="chat-panel">
+            <div class="chat-header">
+              Encrypted Chat
+              <span class="enc-badge">🔒 AES-256</span>
+            </div>
+            <div class="chat-msgs" id="chat-msgs">
+              <div class="chat-msg">
+                <div class="sender">Alice Roberts • 14:02</div>
+                <div class="chat-bubble">Good morning everyone! Ready to start? <span class="enc-icon">🔒</span></div>
+              </div>
+              <div class="chat-msg">
+                <div class="sender">Bob Martin • 14:03</div>
+                <div class="chat-bubble">Yes, sharing slides now. <span class="enc-icon">🔒</span></div>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" class="inp" id="chat-inp" placeholder="Encrypted message..." style="font-size:13px;padding:7px 10px" onkeydown="if(event.key==='Enter')sendChatMsg()">
+              <button class="btn btn-primary btn-sm" onclick="sendChatMsg()">Send</button>
+            </div>
+          </div>
+          <div class="ai-panel hidden" id="ai-sense-panel">
+            <div style="padding:14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center">
+              AI Camera Sense
+              <span class="badge badge-accent">140+ Models</span>
+            </div>
+            <div id="ai-sense-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONF TRANSLATE -->
+      <div id="conf-translate" class="hidden">
+        <div class="main-header">
+          <h1>Translation</h1>
+          <span class="badge badge-accent">74 Languages</span>
+        </div>
+        <div class="main-content">
+          <div class="tabs" style="margin-bottom:20px" id="trans-tabs">
+            <div class="tab active" onclick="transTab('text')">Text Translation</div>
+            <div class="tab" onclick="transTab('voice')">Voice to Text</div>
+            <div class="tab" onclick="transTab('video')">Video Voice</div>
+            <div class="tab" onclick="transTab('history')">History</div>
+          </div>
+          <div id="trans-text">
+            <div class="grid2">
+              <div class="trans-box">
+                <div class="flex justify-between items-center" style="margin-bottom:12px">
+                  <select class="lang-select" id="srcLang"><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ar">Arabic</option><option value="ru">Russian</option><option value="pt">Portuguese</option></select>
+                  <button class="btn-icon" onclick="speakText(document.getElementById('srcText').value,'en')" title="Speak">🔊</button>
+                </div>
+                <textarea class="trans-textarea" id="srcText" placeholder="Type text to translate..." oninput="autoTranslate()"></textarea>
+                <div class="flex gap8" style="margin-top:12px">
+                  <button class="btn btn-ghost btn-sm" onclick="startVoiceInput()">🎤 Voice Input</button>
+                  <button class="btn btn-ghost btn-sm" onclick="clearTrans()">Clear</button>
+                </div>
+              </div>
+              <div class="trans-box">
+                <div class="flex justify-between items-center" style="margin-bottom:12px">
+                  <select class="lang-select" id="dstLang"><option value="hi">Hindi</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ar">Arabic</option><option value="ru">Russian</option><option value="pt">Portuguese</option></select>
+                  <button class="btn-icon" onclick="speakText(document.getElementById('transResult').textContent,'dstLang')" title="Speak">🔊</button>
+                </div>
+                <div class="trans-textarea" id="transResult" style="min-height:120px;line-height:1.6;color:var(--accent)">Translation will appear here...</div>
+                <div class="flex gap8" style="margin-top:12px">
+                  <button class="btn btn-ghost btn-sm" onclick="copyTranslation()">📋 Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="trans-voice" class="hidden">
+            <div class="card text-center" style="padding:40px">
+              <div id="voice-status" style="font-size:48px;margin-bottom:16px">🎤</div>
+              <div id="voice-status-text" style="font-size:18px;font-weight:600;margin-bottom:8px">Ready to Listen</div>
+              <div style="font-size:13px;color:var(--text2);margin-bottom:24px">Click the button and start speaking</div>
+              <button class="btn btn-primary" id="voiceBtn" onclick="toggleVoiceRecording()">Start Voice Recognition</button>
+              <div id="voice-transcript" style="margin-top:24px;padding:16px;background:var(--bg3);border-radius:var(--radius);text-align:left;min-height:80px;font-size:14px;color:var(--text2)">Transcript will appear here...</div>
+            </div>
+          </div>
+          <div id="trans-video" class="hidden">
+            <div class="card" style="padding:32px">
+              <div style="text-align:center;margin-bottom:24px">
+                <h3 style="font-size:18px;font-weight:600;margin-bottom:8px">Video Voice-to-Voice Translation</h3>
+                <p style="font-size:13px;color:var(--text2)">Real-time translation of video call audio streams</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:32px;background:var(--bg3);border-radius:var(--radius)">
+                <div style="text-align:center">
+                  <div style="font-size:40px;margin-bottom:8px">📹</div>
+                  <div style="font-size:13px;font-weight:600">Speaker</div>
+                  <select class="lang-select" style="margin-top:8px"><option>English</option><option>Hindi</option><option>Spanish</option></select>
+                </div>
+                <div style="font-size:32px;color:var(--accent)">→</div>
+                <div style="text-align:center;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);border-radius:var(--radius);padding:20px">
+                  <div style="font-size:40px;margin-bottom:8px">🤖</div>
+                  <div style="font-size:13px;font-weight:600;color:var(--accent)">AI Translation</div>
+                  <div style="font-size:11px;color:var(--text2);margin-top:4px">140ms avg latency</div>
+                </div>
+                <div style="font-size:32px;color:var(--accent)">→</div>
+                <div style="text-align:center">
+                  <div style="font-size:40px;margin-bottom:8px">🔊</div>
+                  <div style="font-size:13px;font-weight:600">Listener</div>
+                  <select class="lang-select" style="margin-top:8px"><option>Hindi</option><option>English</option><option>French</option></select>
+                </div>
+              </div>
+              <div style="text-align:center;margin-top:20px">
+                <button class="btn btn-primary" onclick="showToast('Video translation stream started','Live translation active','success')">▶ Start Live Translation</button>
+              </div>
+            </div>
+          </div>
+          <div id="trans-history" class="hidden">
+            <div class="card">
+              <div class="flex justify-between items-center" style="margin-bottom:16px">
+                <h3 style="font-size:15px;font-weight:600">Translation History</h3>
+                <button class="btn btn-ghost btn-sm" onclick="clearHistory()">Clear All</button>
+              </div>
+              <div id="history-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== EXAM PAGE ========== -->
+<div id="exam-page" class="page">
+  <div class="app-layout">
+    <div class="sidebar">
+      <div class="sidebar-logo"><span class="dot"></span> Online Exam</div>
+      <div class="sidebar-user">
+        <div class="name" id="exam-username">Student</div>
+        <div class="role">Candidate</div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-item active" onclick="examTab('list')"><span class="icon">📋</span> Available Exams</div>
+        <div class="nav-item" onclick="examTab('results')"><span class="icon">📊</span> My Results</div>
+        <div class="nav-item" onclick="examTab('translate')"><span class="icon">🌐</span> Translation</div>
+        <div style="height:1px;background:var(--border);margin:8px 0"></div>
+        <div class="nav-item" onclick="confirmLogout()"><span class="icon">🚪</span> Logout</div>
+      </div>
+    </div>
+    <div class="main-area">
+      <!-- EXAM LIST -->
+      <div id="exam-list-view">
+        <div class="main-header">
+          <h1>Available Exams</h1>
+          <span class="badge badge-green">Active Session</span>
+        </div>
+        <div class="main-content">
+          <div id="exam-cards">
+            <div class="exam-card" onclick="startExamFlow(1,'Data Structures & Algorithms','75','150')">
+              <div class="flex justify-between items-center">
+                <div>
+                  <h3>Data Structures & Algorithms</h3>
+                  <div class="flex gap16" style="font-size:12px;color:var(--text2)">
+                    <span>⏱ 2h 30m</span><span>📝 75 Questions</span><span>✅ Pass: 70%</span>
+                  </div>
+                </div>
+                <div class="flex gap8 items-center">
+                  <span class="badge badge-green">Available</span>
+                  <button class="btn btn-primary btn-sm">Start Exam →</button>
+                </div>
+              </div>
+            </div>
+            <div class="exam-card" onclick="startExamFlow(2,'System Design Fundamentals','50','120')">
+              <div class="flex justify-between items-center">
+                <div>
+                  <h3>System Design Fundamentals</h3>
+                  <div class="flex gap16" style="font-size:12px;color:var(--text2)">
+                    <span>⏱ 2h 00m</span><span>📝 50 Questions</span><span>✅ Pass: 65%</span>
+                  </div>
+                </div>
+                <div class="flex gap8 items-center">
+                  <span class="badge badge-green">Available</span>
+                  <button class="btn btn-primary btn-sm">Start Exam →</button>
+                </div>
+              </div>
+            </div>
+            <div class="exam-card" onclick="startExamFlow(3,'Python Programming Test','75','150')">
+              <div class="flex justify-between items-center">
+                <div>
+                  <h3>Python Programming Test</h3>
+                  <div class="flex gap16" style="font-size:12px;color:var(--text2)">
+                    <span>⏱ 2h 30m</span><span>📝 75 Questions</span><span>✅ Pass: 60%</span>
+                  </div>
+                </div>
+                <div class="flex gap8 items-center">
+                  <span class="badge badge-green">Available</span>
+                  <button class="btn btn-primary btn-sm">Start Exam →</button>
+                </div>
+              </div>
+            </div>
+            <div class="exam-card" style="opacity:.6;cursor:not-allowed">
+              <div class="flex justify-between items-center">
+                <div>
+                  <h3>Machine Learning Basics</h3>
+                  <div class="flex gap16" style="font-size:12px;color:var(--text2)">
+                    <span>⏱ 1h 30m</span><span>📝 40 Questions</span><span>📅 Opens May 20</span>
+                  </div>
+                </div>
+                <span class="badge badge-amber">Upcoming</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHOTO CAPTURE MODAL STEP -->
+      <div id="exam-photo-step" class="hidden">
+        <div class="main-header"><h1>Identity Verification</h1></div>
+        <div class="main-content" style="max-width:500px">
+          <div class="card">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:6px">📸 Photo Verification Required</h3>
+            <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Please capture your photo and ID proof before starting the exam.</p>
+            <div class="form-group">
+              <label>Step 1: Take Your Photo</label>
+              <div class="photo-frame" id="photo-frame1" onclick="capturePhoto('photo-frame1','photo-status1')">
+                <div style="font-size:36px;margin-bottom:8px" id="photo-icon1">📷</div>
+                <div style="font-size:13px;color:var(--text2)" id="photo-status1">Click to capture photo</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Step 2: Upload ID Proof</label>
+              <div class="photo-frame" id="photo-frame2" onclick="capturePhoto('photo-frame2','photo-status2')">
+                <div style="font-size:36px;margin-bottom:8px" id="photo-icon2">🪪</div>
+                <div style="font-size:13px;color:var(--text2)" id="photo-status2">Click to capture ID proof</div>
+              </div>
+            </div>
+            <button class="btn btn-primary w100" style="justify-content:center;padding:11px" onclick="proceedToExam()">Proceed to Exam →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM IN PROGRESS -->
+      <div id="exam-active" class="hidden">
+        <div class="main-header">
+          <h1 id="exam-active-title">Exam</h1>
+          <div class="flex gap12 items-center">
+            <span class="exam-timer" id="exam-countdown">02:30:00</span>
+            <button class="btn btn-danger btn-sm" onclick="submitExam()">Submit Exam</button>
+          </div>
+        </div>
+        <div class="main-content">
+          <div class="flex gap16 items-center" style="margin-bottom:20px">
+            <div style="flex:1">
+              <div style="font-size:12px;color:var(--text2);margin-bottom:6px">Progress: <span id="exam-progress-text">1 / 75</span></div>
+              <div class="progress"><div class="progress-bar" id="exam-progress-bar" style="background:var(--accent);width:1%"></div></div>
+            </div>
+          </div>
+          <div class="question-card" id="question-container">
+            <div class="question-num">Question <span id="q-num">1</span> of <span id="q-total">75</span></div>
+            <div class="question-text" id="q-text">Loading question...</div>
+            <div id="q-options"></div>
+            <div class="flex justify-between" style="margin-top:20px">
+              <button class="btn btn-ghost" onclick="prevQuestion()" id="prev-btn" disabled>← Previous</button>
+              <button class="btn btn-ghost btn-sm" onclick="saveProgress()">💾 Save Progress</button>
+              <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM RESULTS -->
+      <div id="exam-results" class="hidden">
+        <div class="main-header"><h1>My Results</h1></div>
+        <div class="main-content">
+          <div class="card">
+            <table class="data-table">
+              <thead><tr><th>Exam</th><th>Date</th><th>Score</th><th>Status</th><th>Duration</th></tr></thead>
+              <tbody>
+                <tr><td>DSA Basics</td><td>May 15, 2025</td><td>84%</td><td><span class="badge badge-green">Passed</span></td><td>1h 45m</td></tr>
+                <tr><td>Python 101</td><td>May 10, 2025</td><td>56%</td><td><span class="badge badge-red">Failed</span></td><td>2h 10m</td></tr>
+                <tr><td>SQL Fundamentals</td><td>May 5, 2025</td><td>91%</td><td><span class="badge badge-green">Passed</span></td><td>1h 20m</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM TRANSLATE -->
+      <div id="exam-translate-view" class="hidden">
+        <div class="main-header"><h1>Translation</h1><span class="badge badge-accent">9 Languages</span></div>
+        <div class="main-content">
+          <div class="grid2">
+            <div class="trans-box">
+              <select class="lang-select" style="margin-bottom:12px" id="examSrcLang"><option>English</option><option>Hindi</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option><option>Japanese</option><option>Arabic</option><option>Russian</option></select>
+              <textarea class="trans-textarea" id="examSrcText" placeholder="Enter text..." oninput="examAutoTranslate()"></textarea>
+              <div class="flex gap8" style="margin-top:10px">
+                <button class="btn btn-ghost btn-sm" onclick="examStartVoice()">🎤 Voice</button>
+              </div>
+            </div>
+            <div class="trans-box">
+              <select class="lang-select" style="margin-bottom:12px" id="examDstLang"><option>Hindi</option><option>English</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option><option>Japanese</option><option>Arabic</option><option>Russian</option></select>
+              <div class="trans-textarea" id="examTransResult" style="min-height:120px;color:var(--accent)">Translation...</div>
+              <div class="flex gap8" style="margin-top:10px">
+                <button class="btn btn-ghost btn-sm" onclick="copyExamTrans()">📋 Copy</button>
+                <button class="btn btn-ghost btn-sm" onclick="speakExamTrans()">🔊 Speak</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== INTERVIEW PAGE ========== -->
+<div id="interview-page" class="page">
+  <div class="app-layout">
+    <div class="sidebar">
+      <div class="sidebar-logo"><span class="dot"></span> Interview</div>
+      <div class="sidebar-user">
+        <div class="name" id="interview-username">Interviewer</div>
+        <div class="role">Assessor</div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-item active" onclick="interviewTab('room')"><span class="icon">🎥</span> Interview Room</div>
+        <div class="nav-item" onclick="interviewTab('questions')"><span class="icon">❓</span> Questions</div>
+        <div class="nav-item" onclick="interviewTab('translate')"><span class="icon">🌐</span> Translation</div>
+        <div class="nav-item" onclick="interviewTab('report')"><span class="icon">📄</span> AI Report</div>
+        <div style="height:1px;background:var(--border);margin:8px 0"></div>
+        <div class="nav-item" onclick="confirmLogout()"><span class="icon">🚪</span> Logout</div>
+      </div>
+    </div>
+    <div class="main-area">
+      <!-- INTERVIEW ROOM -->
+      <div id="interview-room">
+        <div class="main-header">
+          <h1>Interview Room</h1>
+          <div class="flex gap8 items-center">
+            <span class="timer-badge" id="int-timer">00:00:00</span>
+            <span class="enc-badge">🔒 AES-256</span>
+          </div>
+        </div>
+        <div class="interview-layout">
+          <div class="interview-main">
+            <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px">
+              <div class="video-tile self" style="background:#0a1525;min-height:240px">
+                <div class="avatar" style="background:rgba(0,212,255,.15);color:var(--accent)" id="int-self-avatar">IV</div>
+                <div class="name-tag"><span class="status-dot" style="background:var(--green)"></span> <span id="int-self-name">You (Interviewer)</span></div>
+              </div>
+              <div class="video-tile speaking" style="background:#150a0a;min-height:240px">
+                <div class="avatar" style="background:rgba(255,68,102,.15);color:var(--red)">JS</div>
+                <div class="name-tag"><span class="status-dot" style="background:var(--green)"></span> John Smith (Candidate)</div>
+                <div style="position:absolute;top:8px;right:8px"><span class="badge badge-amber">AI: 87% Conf</span></div>
+              </div>
+            </div>
+            <div class="call-controls" style="padding:12px 20px">
+              <div class="flex gap8">
+                <button class="ctrl-btn on" onclick="toggleCtrl('int-mic')" title="Mic">🎤</button>
+                <button class="ctrl-btn on" onclick="toggleCtrl('int-cam')" title="Camera">📹</button>
+                <button class="ctrl-btn on" id="int-rec-btn" onclick="toggleIntRecording()" title="Record">⏺️</button>
+              </div>
+              <button class="ctrl-btn end" onclick="endInterview()">📵 End Interview</button>
+              <span class="badge badge-green" id="int-rec-badge" style="display:none">🔴 REC</span>
+            </div>
+          </div>
+          <div class="interview-sidebar">
+            <div class="candidate-card">
+              <div class="candidate-avatar">JS</div>
+              <div style="font-size:15px;font-weight:600;margin-bottom:2px">John Smith</div>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Senior Dev Candidate · Round 2</div>
+              <div class="flex gap8 flex-wrap">
+                <span class="badge badge-green">● Online</span>
+                <span class="badge badge-accent">Video HD</span>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+              AI Analysis
+              <span class="badge badge-accent">Live</span>
+            </div>
+            <div style="margin-bottom:16px">
+              <div class="ai-metric"><div class="label"><span>Confidence</span><span style="color:var(--accent)">87%</span></div><div class="progress"><div class="progress-bar" style="background:var(--accent);width:87%"></div></div></div>
+              <div class="ai-metric"><div class="label"><span>Engagement</span><span style="color:var(--green)">92%</span></div><div class="progress"><div class="progress-bar" style="background:var(--green);width:92%"></div></div></div>
+              <div class="ai-metric"><div class="label"><span>Eye Contact</span><span style="color:var(--amber)">74%</span></div><div class="progress"><div class="progress-bar" style="background:var(--amber);width:74%"></div></div></div>
+              <div class="ai-metric"><div class="label"><span>Clarity</span><span style="color:var(--purple)">81%</span></div><div class="progress"><div class="progress-bar" style="background:var(--purple);width:81%"></div></div></div>
+            </div>
+            <div class="sep"></div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:8px">Interview Notes</div>
+            <textarea class="notes-area" id="int-notes" placeholder="Type your notes here...">Strong algorithmic knowledge. Good communication skills. Needs improvement on system design.</textarea>
+            <div class="flex gap8" style="margin-top:8px">
+              <button class="btn btn-ghost btn-sm w100" style="justify-content:center" onclick="saveNotes()">💾 Save Notes</button>
+              <button class="btn btn-primary btn-sm w100" style="justify-content:center" onclick="generateReport()">🤖 AI Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERVIEW QUESTIONS -->
+      <div id="interview-questions" class="hidden">
+        <div class="main-header">
+          <h1>Question Bank</h1>
+          <button class="btn btn-primary btn-sm" onclick="openModal('addQModal')">+ Add Question</button>
+        </div>
+        <div class="main-content">
+          <div class="tabs" id="q-category-tabs" style="margin-bottom:16px">
+            <div class="tab active" onclick="filterQ('all')">All</div>
+            <div class="tab" onclick="filterQ('Technical')">Technical</div>
+            <div class="tab" onclick="filterQ('Behavioral')">Behavioral</div>
+            <div class="tab" onclick="filterQ('Coding')">Coding</div>
+            <div class="tab" onclick="filterQ('System Design')">System Design</div>
+          </div>
+          <div id="q-list"></div>
+        </div>
+      </div>
+
+      <!-- INTERVIEW TRANSLATE -->
+      <div id="interview-translate" class="hidden">
+        <div class="main-header"><h1>Translation</h1></div>
+        <div class="main-content">
+          <div class="grid2">
+            <div class="trans-box">
+              <select class="lang-select" style="margin-bottom:12px"><option>English</option><option>Hindi</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option><option>Japanese</option><option>Arabic</option><option>Russian</option></select>
+              <textarea class="trans-textarea" id="intSrcText" placeholder="Speak or type..." oninput="intAutoTranslate()"></textarea>
+              <div class="flex gap8" style="margin-top:10px">
+                <button class="btn btn-ghost btn-sm">🎤 Voice</button>
+                <button class="btn btn-ghost btn-sm" onclick="speakText(document.getElementById('intSrcText').value,'en')">🔊 Play</button>
+              </div>
+            </div>
+            <div class="trans-box">
+              <select class="lang-select" style="margin-bottom:12px"><option>Hindi</option><option>English</option><option>Spanish</option></select>
+              <div class="trans-textarea" id="intTransResult" style="min-height:120px;color:var(--accent)">Translation...</div>
+              <div class="flex gap8" style="margin-top:10px">
+                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('intTransResult').textContent && copyToClipboard(document.getElementById('intTransResult').textContent)">📋 Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:20px">
+            <div style="font-size:14px;font-weight:600;margin-bottom:12px">Translation History</div>
+            <div id="int-history-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERVIEW REPORT -->
+      <div id="interview-report" class="hidden">
+        <div class="main-header"><h1>AI Report</h1></div>
+        <div class="main-content">
+          <div class="card">
+            <div id="ai-report-content">
+              <div style="text-align:center;padding:40px">
+                <div style="font-size:48px;margin-bottom:16px">📄</div>
+                <div style="font-size:16px;font-weight:600;margin-bottom:8px">No Report Generated</div>
+                <p style="font-size:13px;color:var(--text2);margin-bottom:20px">Complete an interview session and click "AI Report" to generate an assessment report.</p>
+                <button class="btn btn-primary" onclick="generateReport()">Generate AI Report</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN PAGE ========== -->
+<div id="admin-page" class="page">
+  <div class="app-layout">
+    <div class="sidebar">
+      <div class="sidebar-logo"><span class="dot"></span> Admin</div>
+      <div class="sidebar-user">
+        <div class="name">Arvind Kumar</div>
+        <div class="role" style="color:var(--amber)">⚙️ Super Admin</div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">Dashboard</div>
+        <div class="nav-item active" onclick="adminTab('dashboard')"><span class="icon">🏠</span> Overview</div>
+        <div class="nav-section">Management</div>
+        <div class="nav-item" onclick="adminTab('users')"><span class="icon">👥</span> Users</div>
+        <div class="nav-item" onclick="adminTab('exams')"><span class="icon">📝</span> Exams</div>
+        <div class="nav-item" onclick="adminTab('interviews')"><span class="icon">🎥</span> Interviews</div>
+        <div class="nav-section">System</div>
+        <div class="nav-item" onclick="adminTab('api-keys')"><span class="icon">🔑</span> API Keys</div>
+        <div class="nav-item" onclick="adminTab('settings')"><span class="icon">⚙️</span> Settings</div>
+        <div class="nav-item" onclick="adminTab('logs')"><span class="icon">📋</span> System Logs</div>
+        <div style="height:1px;background:var(--border);margin:8px 0"></div>
+        <div class="nav-item" onclick="confirmLogout()"><span class="icon">🚪</span> Logout</div>
+      </div>
+    </div>
+    <div class="main-area">
+
+      <!-- ADMIN DASHBOARD -->
+      <div id="admin-dashboard">
+        <div class="main-header">
+          <h1>Admin Overview</h1>
+          <div class="flex gap8 items-center">
+            <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 Export CSV</button>
+            <span class="badge badge-green">● System Online</span>
+          </div>
+        </div>
+        <div class="main-content">
+          <div class="admin-stat-grid">
+            <div class="admin-stat a"><div class="num text-accent">3</div><div class="lbl">Active Meetings</div></div>
+            <div class="admin-stat g"><div class="num text-green">247</div><div class="lbl">Total Participants</div></div>
+            <div class="admin-stat p"><div class="num" style="color:var(--purple)">48</div><div class="lbl">Assessments Today</div></div>
+            <div class="admin-stat y"><div class="num text-amber">AES-256</div><div class="lbl">Encryption Active</div></div>
+          </div>
+          <div class="grid2" style="margin-bottom:20px">
+            <div class="card">
+              <div class="flex justify-between items-center" style="margin-bottom:16px">
+                <h3 style="font-size:14px;font-weight:600">Recent Assessments</h3>
+                <button class="btn btn-ghost btn-sm" onclick="exportCSV()">Export</button>
+              </div>
+              <table class="data-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Score</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Alice Roy</td><td>Exam</td><td>84%</td><td><span class="badge badge-green">Passed</span></td></tr>
+                  <tr><td>Bob Khan</td><td>Interview</td><td>—</td><td><span class="badge badge-amber">In Progress</span></td></tr>
+                  <tr><td>Carol S.</td><td>Exam</td><td>56%</td><td><span class="badge badge-red">Failed</span></td></tr>
+                  <tr><td>Dev Patel</td><td>Exam</td><td>91%</td><td><span class="badge badge-green">Passed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3 style="font-size:14px;font-weight:600;margin-bottom:16px">API Health Monitor</h3>
+              <div id="api-health-list">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+                  <span style="font-size:13px">WebRTC Gateway</span>
+                  <div class="flex gap8 items-center"><span class="text-sm text-muted">12ms</span><span class="badge badge-green">● Online</span></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+                  <span style="font-size:13px">Translation API</span>
+                  <div class="flex gap8 items-center"><span class="text-sm text-muted">48ms</span><span class="badge badge-green">● Online</span></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+                  <span style="font-size:13px">Email SMTP</span>
+                  <div class="flex gap8 items-center"><span class="text-sm text-muted">120ms</span><span class="badge badge-green">● Online</span></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+                  <span style="font-size:13px">Mobile OTP</span>
+                  <div class="flex gap8 items-center"><span class="text-sm text-muted">85ms</span><span class="badge badge-green">● Online</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="flex justify-between items-center" style="margin-bottom:16px">
+              <h3 style="font-size:14px;font-weight:600">Upcoming Meetings</h3>
+              <button class="btn btn-primary btn-sm" onclick="openModal('adminMeetingModal')">+ Create Meeting</button>
+            </div>
+            <div id="admin-meetings-list">
+              <div class="meeting-card">
+                <div class="meeting-info"><div class="title">Q4 Strategy Review</div><div class="meta"><span>📅 Today, 2:00 PM</span><span>👥 8</span></div></div>
+                <div class="flex gap8">
+                  <button class="btn btn-ghost btn-sm" onclick="copyLink('MTG-001')">📋 Share Link</button>
+                  <button class="btn btn-danger btn-sm" onclick="showToast('Meeting deleted','MTG-001 removed','error')">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN USERS -->
+      <div id="admin-users" class="hidden">
+        <div class="main-header">
+          <h1>User Management</h1>
+          <button class="btn btn-primary btn-sm" onclick="openModal('addUserModal')">+ Add User</button>
+        </div>
+        <div class="main-content">
+          <div class="card">
+            <table class="data-table" id="users-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="users-tbody">
+                <tr><td>Arvind Kumar</td><td>107adregt@gmail.com</td><td><span class="badge badge-amber">Admin</span></td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-ghost btn-sm" disabled>Protected</button></td></tr>
+                <tr><td>Alice Roberts</td><td>alice@test.com</td><td><span class="badge badge-accent">Assessor</span></td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-danger btn-sm" onclick="deleteUser(this,'Alice Roberts')">Delete</button></td></tr>
+                <tr><td>Bob Martin</td><td>bob@test.com</td><td><span class="badge badge-purple">Viewer</span></td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-danger btn-sm" onclick="deleteUser(this,'Bob Martin')">Delete</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN EXAMS -->
+      <div id="admin-exams" class="hidden">
+        <div class="main-header">
+          <h1>Exam Management</h1>
+          <div class="flex gap8">
+            <button class="btn btn-ghost btn-sm" onclick="openModal('uploadExamModal')">📤 Upload Paper</button>
+            <button class="btn btn-primary btn-sm" onclick="openModal('createExamModal')">+ Create Exam</button>
+          </div>
+        </div>
+        <div class="main-content">
+          <div class="card" style="margin-bottom:20px">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Exam Results</div>
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Exam</th><th>Score</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody id="exam-results-tbody">
+                <tr><td>Alice Roy</td><td>DSA Basics</td><td>84%</td><td><span class="badge badge-green">Passed</span></td><td>May 15</td><td><button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 CSV</button></td></tr>
+                <tr><td>Bob Khan</td><td>Python Test</td><td>56%</td><td><span class="badge badge-red">Failed</span></td><td>May 14</td><td><button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 CSV</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Exam Library (75 Questions Loaded)</div>
+            <div id="admin-exam-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN INTERVIEWS -->
+      <div id="admin-interviews" class="hidden">
+        <div class="main-header">
+          <h1>Interview Management</h1>
+          <button class="btn btn-primary btn-sm" onclick="openModal('addQModal')">+ Add Question</button>
+        </div>
+        <div class="main-content">
+          <div class="card" style="margin-bottom:20px">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Interview Sessions</div>
+            <table class="data-table">
+              <thead><tr><th>Candidate</th><th>Interviewer</th><th>Date</th><th>Status</th><th>Score</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>John Smith</td><td>Alice Roberts</td><td>May 17</td><td><span class="badge badge-amber">Active</span></td><td>—</td><td><div class="flex gap8"><button class="btn btn-ghost btn-sm">View</button><button class="btn btn-danger btn-sm" onclick="showToast('Session ended','Interview terminated','error')">End</button></div></td></tr>
+                <tr><td>Sara Jones</td><td>Dev Patel</td><td>May 16</td><td><span class="badge badge-green">Completed</span></td><td>87%</td><td><div class="flex gap8"><button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 CSV</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Question Bank</div>
+            <div id="admin-q-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN API KEYS -->
+      <div id="admin-api-keys" class="hidden">
+        <div class="main-header">
+          <h1>API Key Management</h1>
+          <button class="btn btn-primary btn-sm" onclick="openModal('addKeyModal')">+ Add Key</button>
+        </div>
+        <div class="main-content">
+          <div class="card">
+            <div id="api-keys-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN SETTINGS -->
+      <div id="admin-settings" class="hidden">
+        <div class="main-header"><h1>System Settings</h1></div>
+        <div class="main-content">
+          <div class="card" style="max-width:600px">
+            <h3 style="font-size:15px;font-weight:600;margin-bottom:20px">Platform Configuration</h3>
+            <div class="form-group">
+              <label>Platform Name</label>
+              <input type="text" class="inp" value="AIHub Assessment Platform">
+            </div>
+            <div class="form-group">
+              <label>Max Participants per Meeting</label>
+              <input type="number" class="inp" value="100">
+            </div>
+            <div class="form-group">
+              <label>Session Timeout (minutes)</label>
+              <input type="number" class="inp" value="60">
+            </div>
+            <div class="form-group">
+              <label>Admin Email</label>
+              <input type="email" class="inp" value="aihubassessment@gmail.com">
+            </div>
+            <div class="form-group">
+              <label>OTP Expiry (seconds)</label>
+              <input type="number" class="inp" value="60">
+            </div>
+            <div class="sep"></div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:12px">Security</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div><div style="font-size:13px;font-weight:500">AES-256 Encryption</div><div style="font-size:12px;color:var(--text2)">End-to-end encryption for all communications</div></div>
+              <button class="toggle on"></button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div><div style="font-size:13px;font-weight:500">OTP Verification</div><div style="font-size:12px;color:var(--text2)">Require OTP on login</div></div>
+              <button class="toggle on"></button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><div style="font-size:13px;font-weight:500">Role-Based Access</div><div style="font-size:12px;color:var(--text2)">Restrict features by user role</div></div>
+              <button class="toggle on"></button>
+            </div>
+            <div class="sep"></div>
+            <button class="btn btn-primary" onclick="showToast('Settings saved','Configuration updated','success')">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN LOGS -->
+      <div id="admin-logs" class="hidden">
+        <div class="main-header">
+          <h1>System Logs</h1>
+          <button class="btn btn-danger btn-sm" onclick="clearLogs()">🗑️ Clear Logs</button>
+        </div>
+        <div class="main-content">
+          <div class="card">
+            <div id="logs-container" style="font-family:monospace;font-size:12px"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODALS ========== -->
+<div class="modal-overlay hidden" id="scheduleModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('scheduleModal')">✕</button>
+    <h2>Schedule New Meeting</h2>
+    <div class="form-group"><label>Meeting Title</label><input type="text" class="inp" id="mtg-title" placeholder="Q4 Review..."></div>
+    <div class="grid2"><div class="form-group"><label>Date</label><input type="date" class="inp" id="mtg-date"></div><div class="form-group"><label>Time</label><input type="time" class="inp" id="mtg-time" value="10:00"></div></div>
+    <div class="form-group"><label>Participants (emails, comma-separated)</label><textarea class="inp" style="height:80px" placeholder="alice@test.com, bob@test.com"></textarea></div>
+    <div class="flex gap8 justify-between" style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('scheduleModal')">Cancel</button>
+      <div class="flex gap8">
+        <button class="btn btn-ghost" onclick="createMeeting('email')">📧 Email Link</button>
+        <button class="btn btn-primary" onclick="createMeeting('now')">🚀 Start Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="adminMeetingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('adminMeetingModal')">✕</button>
+    <h2>Create Meeting</h2>
+    <div class="form-group"><label>Title</label><input type="text" class="inp" placeholder="Meeting name..."></div>
+    <div class="grid2"><div class="form-group"><label>Date</label><input type="date" class="inp"></div><div class="form-group"><label>Time</label><input type="time" class="inp" value="10:00"></div></div>
+    <div class="form-group"><label>Max Participants</label><input type="number" class="inp" value="10"></div>
+    <div class="flex gap8 justify-end" style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('adminMeetingModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('adminMeetingModal');showToast('Meeting Created','Encrypted link generated','success')">Create & Share Link</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="addUserModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addUserModal')">✕</button>
+    <h2>Add New User</h2>
+    <div class="form-group"><label>Full Name</label><input type="text" class="inp" id="new-user-name" placeholder="Full name"></div>
+    <div class="form-group"><label>Email</label><input type="email" class="inp" id="new-user-email" placeholder="email@domain.com"></div>
+    <div class="form-group"><label>Role</label><select class="inp" id="new-user-role"><option value="Assessor">Assessor</option><option value="Viewer">Viewer</option><option value="Admin">Admin</option></select></div>
+    <div class="flex gap8 justify-end" style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('addUserModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addUser()">Add User</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="createExamModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('createExamModal')">✕</button>
+    <h2>Create Exam</h2>
+    <div class="form-group"><label>Exam Title</label><input type="text" class="inp" id="new-exam-title" placeholder="Title..."></div>
+    <div class="grid2"><div class="form-group"><label>Duration (min)</label><input type="number" class="inp" id="new-exam-dur" value="150"></div><div class="form-group"><label>No. of Questions</label><input type="number" class="inp" id="new-exam-q" value="75"></div></div>
+    <div class="form-group"><label>Passing Score (%)</label><input type="number" class="inp" id="new-exam-pass" value="70"></div>
+    <div class="flex gap8 justify-end" style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('createExamModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addExam()">Create Exam</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="uploadExamModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('uploadExamModal')">✕</button>
+    <h2>Upload Question Paper</h2>
+    <div class="form-group"><label>Select Exam</label><select class="inp"><option>DSA Basics</option><option>Python Test</option><option>New Exam</option></select></div>
+    <div class="photo-frame" onclick="showToast('File selected','paper.pdf uploaded (75 questions)','success')">
+      <div style="font-size:36px;margin-bottom:8px">📄</div>
+      <div style="font-size:13px;color:var(--text2)">Click to upload PDF / DOCX / TXT</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Max 75 questions · Supports PDF, DOCX, TXT</div>
+    </div>
+    <div class="badge badge-green" style="display:inline-flex;margin-bottom:12px">✅ 75 questions pre-loaded</div>
+    <div class="flex gap8 justify-end">
+      <button class="btn btn-ghost" onclick="closeModal('uploadExamModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('uploadExamModal');showToast('Paper uploaded','75 questions processed','success')">Upload</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="addQModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addQModal')">✕</button>
+    <h2>Add Interview Question</h2>
+    <div class="form-group"><label>Question</label><textarea class="inp" style="height:100px" id="new-q-text" placeholder="Enter question..."></textarea></div>
+    <div class="grid2"><div class="form-group"><label>Category</label><select class="inp" id="new-q-cat"><option>Technical</option><option>Behavioral</option><option>Coding</option><option>System Design</option><option>HR</option><option>Leadership</option></select></div><div class="form-group"><label>Difficulty</label><select class="inp" id="new-q-diff"><option>Easy</option><option>Medium</option><option>Hard</option></select></div></div>
+    <div class="flex gap8 justify-end" style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('addQModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addQuestion()">Add Question</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="addKeyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addKeyModal')">✕</button>
+    <h2>Add API Key</h2>
+    <div class="form-group"><label>Key Name</label><input type="text" class="inp" id="new-key-name" placeholder="e.g. OpenAI Production"></div>
+    <div class="form-group"><label>Key Type</label><select class="inp" id="new-key-type"><option>WebRTC</option><option>Translation</option><option>Email SMTP</option><option>Mobile OTP</option><option>Backup</option></select></div>
+    <div class="form-group"><label>API Key Value</label><input type="text" class="inp" id="new-key-val" placeholder="sk-..."></div>
+    <div class="flex gap8 justify-end" style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('addKeyModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addApiKey()">Add Key</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="t-title" id="toast-title">Success</div>
+  <div class="t-msg" id="toast-msg">Operation complete</div>
+</div>
+
+<script>
+// ============ STATE ============
+let currentModule = '';
+let currentUser = {name:'',email:''};
+let callTimerInterval = null;
+let callSeconds = 0;
+let intTimerInterval = null;
+let intSeconds = 0;
+let examTimerInterval = null;
+let examSecondsLeft = 9000;
+let currentExam = {};
+let currentQuestion = 0;
+let examAnswers = {};
+let isRecording = false;
+let isMicOn = true;
+let isCamOn = true;
+let chatVisible = true;
+let aiPanelVisible = false;
+let otpCode = '';
+let otpTimerInterval = null;
+let otpSeconds = 60;
+let isIntRecording = false;
+let translationHistory = [];
+let intHistory = [];
+let users = [{name:'Arvind Kumar',email:'107adregt@gmail.com',role:'Admin',protected:true},{name:'Alice Roberts',email:'alice@test.com',role:'Assessor'},{name:'Bob Martin',email:'bob@test.com',role:'Viewer'}];
+let questions = [
+  {id:1,text:'What is the time complexity of binary search?',cat:'Technical',diff:'Easy'},
+  {id:2,text:'Explain SOLID principles.',cat:'Technical',diff:'Medium'},
+  {id:3,text:'Tell me about a time you handled conflict in a team.',cat:'Behavioral',diff:'Medium'},
+  {id:4,text:'Implement a LRU cache.',cat:'Coding',diff:'Hard'},
+  {id:5,text:'Design a URL shortener like bit.ly.',cat:'System Design',diff:'Hard'},
+  {id:6,text:'What is your greatest professional strength?',cat:'Behavioral',diff:'Easy'},
+  {id:7,text:'Explain CAP theorem.',cat:'Technical',diff:'Medium'},
+  {id:8,text:'Write a function to reverse a linked list.',cat:'Coding',diff:'Medium'},
+];
+let apiKeys = [
+  {id:1,name:'WebRTC Gateway',type:'WebRTC',val:'wrtc_k3y_•••••••••••••••abc',active:true,usage:72},
+  {id:2,name:'Translation API',type:'Translation',val:'trans_k3y_•••••••••••••xyz',active:true,usage:45},
+  {id:3,name:'Backup Storage',type:'Backup',val:'bkp_k3y_••••••••••••••••def',active:false,usage:8},
+  {id:4,name:'Email SMTP',type:'Email SMTP',val:'smtp_k3y_•••••••••••••••ghi',active:true,usage:91},
+  {id:5,name:'Mobile OTP',type:'Mobile OTP',val:'otp_k3y_••••••••••••••••jkl',active:true,usage:34},
+];
+let logs = [
+  {time:'14:23:01',level:'INFO',msg:'User alice@test.com logged in (Conference)'},
+  {time:'14:22:45',level:'INFO',msg:'Meeting MTG-001 created'},
+  {time:'14:21:12',level:'WARN',msg:'OTP expired for bob@test.com'},
+  {time:'14:20:55',level:'INFO',msg:'System health check passed'},
+  {time:'14:18:33',level:'INFO',msg:'Exam submitted: DSA Basics (score: 84%)'},
+  {time:'14:15:00',level:'INFO',msg:'Admin login: 107adregt@gmail.com'},
+];
+let adminExams = [
+  {id:1,title:'Data Structures & Algorithms',duration:150,questions:75,passing:70},
+  {id:2,title:'System Design Fundamentals',duration:120,questions:50,passing:65},
+  {id:3,title:'Python Programming Test',duration:150,questions:75,passing:60},
+];
+const examQBank = [
+  {q:'What is the time complexity of Quicksort in the average case?',opts:['O(n)','O(n log n)','O(n²)','O(log n)'],ans:1},
+  {q:'Which data structure uses FIFO principle?',opts:['Stack','Queue','Tree','Graph'],ans:1},
+  {q:'What is a Binary Search Tree?',opts:['A tree with at most 2 children','A sorted array','A hash table','A balanced tree'],ans:0},
+  {q:'What does Big-O notation represent?',opts:['Best case','Worst case','Average case','Space complexity'],ans:1},
+  {q:'Which sorting algorithm is most efficient for nearly sorted data?',opts:['Bubble Sort','Insertion Sort','Merge Sort','Heap Sort'],ans:1},
+  {q:'What is a hash collision?',opts:['Memory overflow','Two keys hashing to same value','Null pointer error','Infinite loop'],ans:1},
+  {q:'Depth-First Search uses which data structure?',opts:['Queue','Array','Stack','Heap'],ans:2},
+  {q:'What is dynamic programming?',opts:['Runtime compilation','Breaking problems into subproblems','Parallel processing','Memory allocation'],ans:1},
+];
+
+// ========== NAVIGATION ==========
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function goHome(){showPage('home-page')}
+
+// ========== HOME ==========
+function toggleLoginDropdown(){
+  const d=document.getElementById('loginDropdown');
+  d.classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.nav-login-btn'))document.getElementById('loginDropdown').classList.remove('open');
+});
+function scrollToFeatures(){document.getElementById('features-section').scrollIntoView({behavior:'smooth'})}
+function scrollToStats(){document.getElementById('stats-section').scrollIntoView({behavior:'smooth'})}
+function scrollToSecurity(){document.getElementById('security-section').scrollIntoView({behavior:'smooth'})}
+function scrollToAbout(){document.getElementById('about-section').scrollIntoView({behavior:'smooth'})}
+
+// ========== AUTH ==========
+function openAuth(mod){
+  currentModule = mod;
+  const labels={conference:'Conference Portal',exam:'Online Exam Portal',interview:'Interview Portal',admin:'Admin Panel'};
+  document.getElementById('auth-logo-text').textContent='AIHub';
+  document.getElementById('auth-module-label').textContent=labels[mod]||'Portal';
+  showLogin();
+  showPage('auth-page');
+  document.getElementById('loginDropdown').classList.remove('open');
+}
+function showLogin(){
+  document.getElementById('auth-login').classList.remove('hidden');
+  document.getElementById('auth-signup').classList.add('hidden');
+  document.getElementById('auth-otp').classList.add('hidden');
+}
+function showSignup(){
+  document.getElementById('auth-login').classList.add('hidden');
+  document.getElementById('auth-signup').classList.remove('hidden');
+  document.getElementById('auth-otp').classList.add('hidden');
+}
+function attemptLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('auth-error');
+  if(!email||!pass){err.textContent='Please fill all fields.';err.style.display='block';return;}
+  if(currentModule==='admin'&&email!=='107adregt@gmail.com'){err.textContent='Invalid admin credentials.';err.style.display='block';return;}
+  if(currentModule==='admin'&&pass!=='@Arvind15798740'){err.textContent='Incorrect password.';err.style.display='block';return;}
+  err.style.display='none';
+  currentUser.name=email.split('@')[0].replace(/\d/g,'').replace(/([a-z])([A-Z])/g,'$1 $2');
+  currentUser.email=email;
+  sendOTP(email);
+}
+function attemptSignup(){
+  const name=document.getElementById('signupName').value.trim();
+  const email=document.getElementById('signupEmail').value.trim();
+  const pass=document.getElementById('signupPass').value;
+  const pass2=document.getElementById('signupPass2').value;
+  const err=document.getElementById('signup-error');
+  if(!name||!email||!pass||!pass2){err.textContent='Please fill all fields.';err.style.display='block';return;}
+  if(pass!==pass2){err.textContent='Passwords do not match.';err.style.display='block';return;}
+  if(pass.length<8){err.textContent='Password must be at least 8 characters.';err.style.display='block';return;}
+  err.style.display='none';
+  currentUser.name=name;
+  currentUser.email=email;
+  sendOTP(email);
+}
+function sendOTP(email){
+  otpCode=String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('otp-email-display').textContent=email;
+  document.getElementById('demo-otp-hint').textContent=otpCode;
+  for(let i=0;i<6;i++)document.getElementById('otp'+i).value='';
+  document.getElementById('auth-login').classList.add('hidden');
+  document.getElementById('auth-signup').classList.add('hidden');
+  document.getElementById('auth-otp').classList.remove('hidden');
+  startOTPTimer();
+  showToast('OTP Sent','Check: '+email,'info');
+}
+function startOTPTimer(){
+  clearInterval(otpTimerInterval);
+  otpSeconds=60;
+  updateOTPTimer();
+  otpTimerInterval=setInterval(()=>{otpSeconds--;updateOTPTimer();if(otpSeconds<=0)clearInterval(otpTimerInterval);},1000);
+}
+function updateOTPTimer(){
+  const el=document.getElementById('otp-timer-text');
+  if(otpSeconds>0)el.textContent='Resend OTP in '+otpSeconds+'s';
+  else el.innerHTML='<a style="color:var(--accent);cursor:pointer" onclick="sendOTP(\''+currentUser.email+'\')">Resend OTP</a>';
+}
+function otpNext(inp,idx){
+  inp.value=inp.value.replace(/[^0-9]/g,'');
+  if(inp.value&&idx<5)document.getElementById('otp'+(idx+1)).focus();
+}
+function verifyOTP(){
+  const entered=[0,1,2,3,4,5].map(i=>document.getElementById('otp'+i).value).join('');
+  const err=document.getElementById('otp-error');
+  if(entered.length<6){err.textContent='Enter all 6 digits.';err.style.display='block';return;}
+  if(entered!==otpCode){err.textContent='Incorrect OTP. Try again.';err.style.display='block';return;}
+  err.style.display='none';
+  clearInterval(otpTimerInterval);
+  enterDashboard();
+}
+function enterDashboard(){
+  addLog('INFO',currentUser.email+' logged in ('+currentModule+')');
+  const pages={conference:'conference-page',exam:'exam-page',interview:'interview-page',admin:'admin-page'};
+  const names={conference:'conf-username',exam:'exam-username',interview:'interview-username'};
+  if(names[currentModule]){document.getElementById(names[currentModule]).textContent=currentUser.name||currentUser.email.split('@')[0];}
+  if(currentModule==='conference'){
+    document.getElementById('self-avatar').textContent=getInitials(currentUser.name||currentUser.email);
+    document.getElementById('self-name-tag').textContent=(currentUser.name||'You')+' (HD 1080p)';
+    document.getElementById('int-self-avatar').textContent=getInitials(currentUser.name||currentUser.email);
+    document.getElementById('int-self-name').textContent=(currentUser.name||'You')+' (Interviewer)';
+  }
+  showPage(pages[currentModule]);
+  showToast('Welcome back!',currentUser.name||currentUser.email,'success');
+}
+function getInitials(name){return name.split(' ').map(w=>w[0]||'').join('').toUpperCase().substring(0,2)||'U';}
+function confirmLogout(){if(confirm('Logout?')){stopTimers();showPage('home-page');showToast('Logged out','Session ended','info');}}
+
+// ========== CONFERENCE TABS ==========
+function confTab(tab){
+  ['dashboard','schedule','call','translate'].forEach(t=>{
+    const el=document.getElementById('conf-'+t);
+    if(el)el.classList.add('hidden');
+  });
+  document.querySelectorAll('#conference-page .nav-item').forEach(n=>n.classList.remove('active'));
+  const target=document.getElementById('conf-'+tab);
+  if(target)target.classList.remove('hidden');
+  if(tab==='schedule')renderScheduleList();
+  if(tab==='translate'){initTransHistory();}
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+}
+function renderScheduleList(){
+  const el=document.getElementById('all-meetings-list');
+  const meetings=[{id:'MTG-001',title:'Q4 Strategy Review',date:'Today, 2:00 PM',p:8},{id:'MTG-002',title:'Team Standup',date:'Tomorrow, 9:00 AM',p:5},{id:'MTG-003',title:'Product Demo',date:'May 19, 3:00 PM',p:15}];
+  el.innerHTML=meetings.map(m=>`<div class="meeting-card"><div class="meeting-info"><div class="title">${m.title}</div><div class="meta"><span>📅 ${m.date}</span><span>👥 ${m.p} participants</span><span class="enc-badge">🔒 Encrypted</span></div></div><div class="flex gap8"><button class="btn btn-ghost btn-sm" onclick="copyLink('${m.id}')">📋 Copy</button><button class="btn btn-primary btn-sm" onclick="joinCall('${m.id}','${m.title}')">Join</button><button class="btn btn-danger btn-sm btn-icon" onclick="this.closest('.meeting-card').remove();showToast('Deleted','Meeting removed','error')">🗑️</button></div></div>`).join('');
+}
+
+// ========== CALL ==========
+function joinCall(id,title){
+  confTab('call');
+  document.getElementById('meeting-title-tag').textContent=title||id;
+  startCallTimer();
+  showToast('Joined meeting',title,'success');
+}
+function startCallTimer(){
+  clearInterval(callTimerInterval);
+  callSeconds=0;
+  callTimerInterval=setInterval(()=>{callSeconds++;document.getElementById('call-timer').textContent=formatTime(callSeconds);},1000);
+}
+function stopTimers(){clearInterval(callTimerInterval);clearInterval(intTimerInterval);clearInterval(examTimerInterval);}
+function formatTime(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return [h,m,sec].map(x=>String(x).padStart(2,'0')).join(':');}
+function endCall(){
+  clearInterval(callTimerInterval);
+  confTab('dashboard');
+  showToast('Call ended','Meeting finished','info');
+}
+function toggleCtrl(type){
+  const btns={mic:'micBtn',cam:'camBtn',hand:'handBtn',share:'shareBtn'};
+  const btn=document.getElementById(btns[type]);
+  if(btn){btn.classList.toggle('off');btn.classList.toggle('on');}
+}
+function toggleRecording(){
+  isRecording=!isRecording;
+  const btn=document.getElementById('recBtn');
+  const status=document.getElementById('rec-status');
+  if(isRecording){btn.classList.add('record-on');btn.classList.remove('on');status.textContent='REC';status.style.color='var(--red)';}
+  else{btn.classList.remove('record-on');btn.classList.add('on');status.textContent='Stopped';status.style.color='var(--text2)';}
+  showToast(isRecording?'Recording started':'Recording stopped','',isRecording?'info':'success');
+}
+function toggleChat(){chatVisible=!chatVisible;document.getElementById('chat-panel').style.display=chatVisible?'flex':'none';}
+function toggleAiCam(){
+  aiPanelVisible=!aiPanelVisible;
+  const panel=document.getElementById('ai-sense-panel');
+  if(aiPanelVisible){panel.classList.remove('hidden');renderAISense();}
+  else panel.classList.add('hidden');
+}
+function renderAISense(){
+  const items=[
+    {label:'Face Detection',val:94},{label:'Emotion Analysis',val:87},{label:'Eye Tracking',val:79},{label:'Attention Score',val:91},
+    {label:'Head Pose',val:83},{label:'Background Check',val:100},{label:'Liveness',val:98},{label:'Mask Detection',val:72},
+    {label:'ID Verification',val:95},{label:'Stress Level',val:45},{label:'Engagement',val:88},{label:'Fatigue',val:22}
+  ];
+  document.getElementById('ai-sense-list').innerHTML=items.map(i=>`<div class="ai-sense-item"><div class="label"><span>${i.label}</span><span style="color:${i.val>70?'var(--green)':i.val>50?'var(--amber)':'var(--red)'}">${i.val}%</span></div><div class="progress"><div class="progress-bar" style="background:${i.val>70?'var(--green)':i.val>50?'var(--amber)':'var(--red)'};width:${i.val}%"></div></div></div>`).join('');
+}
+function sendChatMsg(){
+  const inp=document.getElementById('chat-inp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  const msgs=document.getElementById('chat-msgs');
+  const div=document.createElement('div');
+  div.className='chat-msg fade-in';
+  div.innerHTML=`<div class="sender">You • ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div><div class="chat-bubble me">${msg} <span class="enc-icon">🔒</span></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+  inp.value='';
+}
+
+// ========== TRANSLATION ==========
+function transTab(t){
+  ['text','voice','video','history'].forEach(x=>document.getElementById('trans-'+x).classList.add('hidden'));
+  document.getElementById('trans-'+t).classList.remove('hidden');
+  document.querySelectorAll('#trans-tabs .tab').forEach((tab,i)=>{tab.classList.toggle('active',['text','voice','video','history'][i]===t);});
+  if(t==='history')renderTransHistory();
+}
+const transMap={hi:'Namaste! Yeh ek anuvad hai.',es:'¡Hola! Esta es una traducción.',fr:'Bonjour! C\'est une traduction.',de:'Hallo! Das ist eine Übersetzung.',zh:'你好！这是翻译。',ja:'こんにちは！これは翻訳です。',ar:'مرحبًا! هذه ترجمة.',ru:'Привет! Это перевод.',pt:'Olá! Esta é uma tradução.'};
+function autoTranslate(){
+  const src=document.getElementById('srcText').value;
+  const dst=document.getElementById('dstLang').value;
+  if(!src.trim()){document.getElementById('transResult').textContent='Translation will appear here...';return;}
+  const result=transMap[dst]?src.split(' ').length+' words → '+transMap[dst]:src;
+  document.getElementById('transResult').textContent=result;
+  if(src.length>10){
+    const item={from:document.getElementById('srcLang').value,to:dst,orig:src.substring(0,50),trans:result.substring(0,50),time:new Date().toLocaleTimeString()};
+    translationHistory.unshift(item);
+    if(translationHistory.length>20)translationHistory.pop();
+  }
+}
+function renderTransHistory(){
+  const el=document.getElementById('history-list');
+  if(!translationHistory.length){el.innerHTML='<div style="text-align:center;padding:24px;color:var(--text2)">No translations yet</div>';return;}
+  el.innerHTML=translationHistory.map(h=>`<div class="trans-history-item"><div class="langs"><span>${h.from}</span><span style="color:var(--accent)">→</span><span>${h.to}</span><span style="color:var(--text3)">${h.time}</span><button class="btn btn-ghost btn-sm" onclick="copyToClipboard('${h.trans}')">📋</button></div><div class="orig">${h.orig}${h.orig.length>=50?'...':''}</div><div class="trans">${h.trans}${h.trans.length>=50?'...':''}</div></div>`).join('');
+}
+function initTransHistory(){if(document.getElementById('history-list').innerHTML==='')renderTransHistory();}
+function clearHistory(){translationHistory=[];renderTransHistory();}
+function clearTrans(){document.getElementById('srcText').value='';document.getElementById('transResult').textContent='Translation will appear here...';}
+function copyTranslation(){copyToClipboard(document.getElementById('transResult').textContent);}
+function speakText(text,lang){
+  if(!text||text==='Translation will appear here...')return;
+  try{const u=new SpeechSynthesisUtterance(text);u.lang=lang;window.speechSynthesis.speak(u);}catch(e){}
+  showToast('Speaking','Text-to-speech playing','info');
+}
+let voiceRec=null;
+let voiceRecording=false;
+function toggleVoiceRecording(){
+  const btn=document.getElementById('voiceBtn');
+  const status=document.getElementById('voice-status');
+  const statusText=document.getElementById('voice-status-text');
+  if(!voiceRecording){
+    voiceRecording=true;
+    btn.textContent='Stop Recording';
+    btn.className='btn btn-danger';
+    status.textContent='🎤';
+    statusText.textContent='Listening...';
+    try{
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(SR){
+        voiceRec=new SR();
+        voiceRec.continuous=true;
+        voiceRec.interimResults=true;
+        voiceRec.onresult=e=>{
+          let transcript=[...e.results].map(r=>r[0].transcript).join(' ');
+          document.getElementById('voice-transcript').textContent=transcript;
+        };
+        voiceRec.start();
+      } else {
+        document.getElementById('voice-transcript').textContent='Web Speech API not supported in this browser. Try Chrome.';
+      }
+    }catch(e){document.getElementById('voice-transcript').textContent='Microphone access required.';}
+  }else{
+    voiceRecording=false;
+    btn.textContent='Start Voice Recognition';
+    btn.className='btn btn-primary';
+    status.textContent='✅';
+    statusText.textContent='Stopped';
+    try{voiceRec&&voiceRec.stop();}catch(e){}
+  }
+}
+function startVoiceInput(){
+  try{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){showToast('Not supported','Use Chrome for voice input','error');return;}
+    const r=new SR();r.onresult=e=>{document.getElementById('srcText').value=e.results[0][0].transcript;autoTranslate();};
+    r.start();
+    showToast('Listening...','Speak now','info');
+  }catch(e){showToast('Error','Could not start voice','error');}
+}
+
+// ========== EXAM TABS ==========
+function examTab(t){
+  ['list','results','translate'].forEach(x=>{
+    const views={'list':'exam-list-view','results':'exam-results','translate':'exam-translate-view'};
+    const el=document.getElementById(views[x]);
+    if(el)el.classList.add('hidden');
+  });
+  const viewMap={'list':'exam-list-view','results':'exam-results','translate':'exam-translate-view'};
+  const el=document.getElementById(viewMap[t]);
+  if(el)el.classList.remove('hidden');
+  document.querySelectorAll('#exam-page .nav-item').forEach(n=>n.classList.remove('active'));
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+}
+let pendingExamId=null;
+function startExamFlow(id,title,questions,duration){
+  pendingExamId={id,title,questions:parseInt(questions),duration:parseInt(duration)};
+  document.getElementById('exam-list-view').classList.add('hidden');
+  document.getElementById('exam-photo-step').classList.remove('hidden');
+}
+let photoCaptured={1:false,2:false};
+function capturePhoto(frameId,statusId){
+  const frame=document.getElementById(frameId);
+  const status=document.getElementById(statusId);
+  const icon=document.getElementById(frameId.replace('frame','icon'));
+  frame.classList.add('captured');
+  icon.textContent='✅';
+  status.textContent='Captured successfully';
+  const num=parseInt(frameId.replace('photo-frame',''));
+  photoCaptured[num]=true;
+  showToast('Photo captured','Identity verified','success');
+}
+function proceedToExam(){
+  if(!photoCaptured[1]||!photoCaptured[2]){showToast('Required','Capture both photo and ID first','error');return;}
+  document.getElementById('exam-photo-step').classList.add('hidden');
+  document.getElementById('exam-active').classList.remove('hidden');
+  photoCaptured={1:false,2:false};
+  currentExam=pendingExamId;
+  currentQuestion=0;
+  examAnswers={};
+  document.getElementById('exam-active-title').textContent=currentExam.title;
+  document.getElementById('q-total').textContent=currentExam.questions;
+  document.getElementById('exam-photo-step').querySelectorAll('.photo-frame').forEach(f=>f.classList.remove('captured'));
+  document.getElementById('photo-icon1').textContent='📷';document.getElementById('photo-status1').textContent='Click to capture photo';
+  document.getElementById('photo-icon2').textContent='🪪';document.getElementById('photo-status2').textContent='Click to capture ID proof';
+  startExamTimer(currentExam.duration*60);
+  renderQuestion();
+}
+function startExamTimer(seconds){
+  clearInterval(examTimerInterval);
+  examSecondsLeft=seconds;
+  updateExamTimer();
+  examTimerInterval=setInterval(()=>{examSecondsLeft--;updateExamTimer();if(examSecondsLeft<=0){clearInterval(examTimerInterval);submitExam();}},1000);
+}
+function updateExamTimer(){
+  const h=Math.floor(examSecondsLeft/3600),m=Math.floor((examSecondsLeft%3600)/60),s=examSecondsLeft%60;
+  document.getElementById('exam-countdown').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+  const el=document.getElementById('exam-countdown');
+  if(examSecondsLeft<300)el.style.color='var(--red)';
+  else if(examSecondsLeft<900)el.style.color='var(--amber)';
+}
+function renderQuestion(){
+  const total=Math.min(currentExam.questions,examQBank.length);
+  const q=examQBank[currentQuestion%examQBank.length];
+  document.getElementById('q-num').textContent=currentQuestion+1;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('exam-progress-text').textContent=(currentQuestion+1)+' / '+total;
+  document.getElementById('exam-progress-bar').style.width=((currentQuestion+1)/total*100)+'%';
+  const opts=['A','B','C','D'];
+  document.getElementById('q-options').innerHTML=q.opts.map((o,i)=>`<div class="option-item ${examAnswers[currentQuestion]===i?'selected':''}" onclick="selectOption(${i})"><div class="option-letter">${opts[i]}</div><div style="font-size:14px">${o}</div></div>`).join('');
+  document.getElementById('prev-btn').disabled=currentQuestion===0;
+  document.getElementById('next-btn').textContent=currentQuestion===Math.min(currentExam.questions,examQBank.length)-1?'Submit':'Next →';
+}
+function selectOption(i){examAnswers[currentQuestion]=i;renderQuestion();}
+function nextQuestion(){
+  const total=Math.min(currentExam.questions,examQBank.length);
+  if(currentQuestion<total-1){currentQuestion++;renderQuestion();}
+  else submitExam();
+}
+function prevQuestion(){if(currentQuestion>0){currentQuestion--;renderQuestion();}}
+function saveProgress(){showToast('Progress saved','Your answers are saved','success');}
+function submitExam(){
+  clearInterval(examTimerInterval);
+  const total=Math.min(currentExam.questions,examQBank.length);
+  const answered=Object.keys(examAnswers).length;
+  const correct=Object.entries(examAnswers).filter(([idx,ans])=>examQBank[parseInt(idx)%examQBank.length].ans===ans).length;
+  const score=Math.round(correct/total*100);
+  document.getElementById('exam-active').classList.add('hidden');
+  document.getElementById('exam-list-view').classList.remove('hidden');
+  showToast('Exam submitted','Score: '+score+'% ('+answered+'/'+total+' answered)','success');
+}
+function examAutoTranslate(){
+  const src=document.getElementById('examSrcText').value;
+  const dst=document.getElementById('examDstLang').value;
+  if(!src.trim()){document.getElementById('examTransResult').textContent='Translation...';return;}
+  document.getElementById('examTransResult').textContent=transMap[dst]?'['+dst+'] '+transMap[dst]:src;
+}
+function copyExamTrans(){copyToClipboard(document.getElementById('examTransResult').textContent);}
+function speakExamTrans(){speakText(document.getElementById('examTransResult').textContent,'hi');}
+function examStartVoice(){showToast('Voice input','Click mic in browser','info');}
+
+// ========== INTERVIEW ==========
+function interviewTab(tab){
+  ['room','questions','translate','report'].forEach(t=>{
+    const el=document.getElementById('interview-'+t);
+    if(el)el.classList.add('hidden');
+  });
+  document.getElementById('interview-'+tab).classList.remove('hidden');
+  document.querySelectorAll('#interview-page .nav-item').forEach(n=>n.classList.remove('active'));
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+  if(tab==='questions')renderQList('all');
+  if(tab==='translate')renderIntHistory();
+}
+function startIntTimer(){
+  clearInterval(intTimerInterval);
+  intSeconds=0;
+  if(!document.getElementById('int-timer'))return;
+  intTimerInterval=setInterval(()=>{intSeconds++;document.getElementById('int-timer').textContent=formatTime(intSeconds);},1000);
+}
+startIntTimer();
+function toggleIntRecording(){
+  isIntRecording=!isIntRecording;
+  const btn=document.getElementById('int-rec-btn');
+  const badge=document.getElementById('int-rec-badge');
+  if(isIntRecording){btn.classList.add('record-on');badge.style.display='inline-flex';}
+  else{btn.classList.remove('record-on');badge.style.display='none';}
+  showToast(isIntRecording?'Recording started':'Recording stopped','Interview session','info');
+}
+function endInterview(){clearInterval(intTimerInterval);showToast('Interview ended','Session complete','info');}
+function saveNotes(){showToast('Notes saved','Interview notes updated','success');}
+function generateReport(){
+  interviewTab('report');
+  const notes=document.getElementById('int-notes').value;
+  document.getElementById('ai-report-content').innerHTML=`<div style="padding:8px"><div class="flex justify-between items-center" style="margin-bottom:20px"><h3 style="font-size:16px;font-weight:600">AI Interview Report — John Smith</h3><span class="badge badge-green">Generated</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px"><div class="card-sm text-center"><div style="font-size:20px;font-weight:700;color:var(--accent)">87%</div><div class="text-sm text-muted">Confidence</div></div><div class="card-sm text-center"><div style="font-size:20px;font-weight:700;color:var(--green)">92%</div><div class="text-sm text-muted">Engagement</div></div><div class="card-sm text-center"><div style="font-size:20px;font-weight:700;color:var(--amber)">74%</div><div class="text-sm text-muted">Eye Contact</div></div><div class="card-sm text-center"><div style="font-size:20px;font-weight:700;color:var(--purple)">B+</div><div class="text-sm text-muted">Overall</div></div></div><div style="background:var(--bg3);border-radius:var(--radius2);padding:16px;margin-bottom:16px"><div style="font-size:13px;font-weight:600;margin-bottom:8px">AI Assessment</div><div style="font-size:13px;color:var(--text2);line-height:1.7">The candidate demonstrated strong technical knowledge in data structures and algorithms. Communication was clear and structured. Eye contact was maintained for 74% of the interview. Showed good problem-solving approach but needs improvement in system design concepts. Recommended for next round.</div></div><div style="background:var(--bg3);border-radius:var(--radius2);padding:16px;margin-bottom:16px"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Interviewer Notes</div><div style="font-size:13px;color:var(--text2);line-height:1.7">${notes||'No notes added.'}</div></div><div class="flex gap8"><button class="btn btn-primary btn-sm" onclick="exportCSV()">📥 Export Report</button><button class="btn btn-ghost btn-sm" onclick="copyToClipboard('AI Report for John Smith - Score: B+')">📋 Copy</button></div></div>`;
+  showToast('Report generated','AI analysis complete','success');
+}
+function renderQList(filter){
+  const list=document.getElementById('q-list');
+  const filtered=filter==='all'?questions:questions.filter(q=>q.cat===filter);
+  const colors={Technical:'accent',Behavioral:'amber',Coding:'green','System Design':'purple',HR:'red',Leadership:'accent'};
+  list.innerHTML=filtered.map(q=>`<div class="q-item"><div class="q-cat"><span class="badge badge-${colors[q.cat]||'accent'}" style="font-size:10px">${q.cat}</span><span class="badge badge-${q.diff==='Hard'?'red':q.diff==='Medium'?'amber':'green'}" style="font-size:10px">${q.diff}</span></div><div class="q-text">${q.text}</div><div class="flex gap8" style="margin-top:6px"><button class="btn btn-ghost btn-sm" onclick="showToast('Question used','Added to current session','info')">Use</button><button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})">🗑️</button></div></div>`).join('');
+  if(!filtered.length)list.innerHTML='<div style="text-align:center;padding:24px;color:var(--text2)">No questions found</div>';
+}
+function filterQ(cat){
+  document.querySelectorAll('#q-category-tabs .tab').forEach((t,i)=>{t.classList.toggle('active',['all','Technical','Behavioral','Coding','System Design'][i]===cat);});
+  renderQList(cat);
+}
+function deleteQuestion(id){questions=questions.filter(q=>q.id!==id);renderQList('all');showToast('Deleted','Question removed','error');}
+function addQuestion(){
+  const text=document.getElementById('new-q-text').value.trim();
+  const cat=document.getElementById('new-q-cat').value;
+  const diff=document.getElementById('new-q-diff').value;
+  if(!text){showToast('Error','Question text required','error');return;}
+  questions.push({id:Date.now(),text,cat,diff});
+  closeModal('addQModal');
+  document.getElementById('new-q-text').value='';
+  renderQList('all');
+  showToast('Question added','','success');
+}
+function intAutoTranslate(){
+  const src=document.getElementById('intSrcText').value;
+  if(!src.trim()){document.getElementById('intTransResult').textContent='Translation...';return;}
+  const dst='hi';
+  document.getElementById('intTransResult').textContent=transMap[dst]?'[hi] '+transMap[dst]:src;
+  if(src.length>10){intHistory.unshift({from:'en',to:'hi',orig:src.substring(0,40),trans:transMap[dst]||src,time:new Date().toLocaleTimeString()});if(intHistory.length>10)intHistory.pop();}
+}
+function renderIntHistory(){
+  const el=document.getElementById('int-history-list');
+  if(!intHistory.length){el.innerHTML='<div style="text-align:center;padding:16px;color:var(--text2)">No history</div>';return;}
+  el.innerHTML=intHistory.map(h=>`<div class="trans-history-item"><div class="langs"><span>${h.from}</span><span>→</span><span>${h.to}</span><span style="color:var(--text3)">${h.time}</span></div><div class="orig">${h.orig}</div><div class="trans">${h.trans}</div></div>`).join('');
+}
+
+// ========== ADMIN TABS ==========
+function adminTab(tab){
+  const tabs=['dashboard','users','exams','interviews','api-keys','settings','logs'];
+  tabs.forEach(t=>{const el=document.getElementById('admin-'+t);if(el)el.classList.add('hidden');});
+  const el=document.getElementById('admin-'+tab);
+  if(el)el.classList.remove('hidden');
+  document.querySelectorAll('#admin-page .nav-item').forEach(n=>n.classList.remove('active'));
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+  if(tab==='api-keys')renderApiKeys();
+  if(tab==='logs')renderLogs();
+  if(tab==='exams')renderAdminExams();
+  if(tab==='interviews'){renderAdminQList();}
+}
+function renderApiKeys(){
+  document.getElementById('api-keys-list').innerHTML=apiKeys.map(k=>`<div class="api-key-row"><div style="flex:1"><div class="api-key-name">${k.name}</div><div class="api-key-val">${k.val}</div><div style="margin-top:8px"><div class="progress"><div class="progress-bar" style="background:${k.usage>80?'var(--red)':k.usage>60?'var(--amber)':'var(--green)'};width:${k.usage}%"></div></div><div style="font-size:10px;color:var(--text3);margin-top:2px">${k.usage}% usage</div></div></div><div class="flex gap8 items-center" style="margin-left:12px"><button class="btn-icon" onclick="copyToClipboard('${k.val}')" title="Copy">📋</button><button class="toggle ${k.active?'on':''}" onclick="toggleKey(${k.id})" title="${k.active?'Active':'Inactive'}"></button><button class="btn btn-danger btn-sm" onclick="deleteKey(${k.id})">🗑️</button></div></div>`).join('');
+}
+function toggleKey(id){const k=apiKeys.find(k=>k.id===id);if(k){k.active=!k.active;renderApiKeys();showToast(k.active?'Key enabled':'Key disabled',k.name,'info');}}
+function deleteKey(id){if(confirm('Delete this API key?')){apiKeys=apiKeys.filter(k=>k.id!==id);renderApiKeys();showToast('Key deleted','','error');}}
+function addApiKey(){
+  const name=document.getElementById('new-key-name').value.trim();
+  const type=document.getElementById('new-key-type').value;
+  const val=document.getElementById('new-key-val').value.trim();
+  if(!name||!val){showToast('Error','Name and key value required','error');return;}
+  apiKeys.push({id:Date.now(),name,type,val:val.substring(0,8)+'•••••••••',active:true,usage:0});
+  closeModal('addKeyModal');
+  document.getElementById('new-key-name').value='';document.getElementById('new-key-val').value='';
+  renderApiKeys();
+  showToast('Key added',name,'success');
+}
+function renderLogs(){
+  document.getElementById('logs-container').innerHTML=logs.map(l=>`<div class="log-item"><span class="time">${l.time}</span><span class="level" style="background:${l.level==='WARN'?'rgba(255,170,0,.15)':l.level==='ERROR'?'rgba(255,68,102,.15)':'rgba(0,212,255,.15)'};color:${l.level==='WARN'?'var(--amber)':l.level==='ERROR'?'var(--red)':'var(--accent)'}">${l.level}</span><span class="msg">${l.msg}</span></div>`).join('');
+}
+function addLog(level,msg){
+  const now=new Date().toLocaleTimeString([],{hour12:false});
+  logs.unshift({time:now,level,msg});
+  if(logs.length>50)logs.pop();
+}
+function clearLogs(){logs=[];renderLogs();showToast('Logs cleared','','success');}
+function renderAdminExams(){
+  document.getElementById('admin-exam-list').innerHTML=adminExams.map(e=>`<div class="exam-card"><div class="flex justify-between items-center"><div><h3>${e.title}</h3><div class="flex gap16" style="font-size:12px;color:var(--text2)"><span>⏱ ${e.duration}min</span><span>📝 ${e.questions} Questions</span><span>✅ Pass: ${e.passing}%</span></div></div><div class="flex gap8"><button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 Export</button><button class="btn btn-danger btn-sm" onclick="deleteAdminExam(${e.id})">🗑️</button></div></div></div>`).join('');
+}
+function deleteAdminExam(id){adminExams=adminExams.filter(e=>e.id!==id);renderAdminExams();showToast('Exam deleted','','error');}
+function addExam(){
+  const title=document.getElementById('new-exam-title').value.trim();
+  if(!title){showToast('Error','Title required','error');return;}
+  adminExams.push({id:Date.now(),title,duration:parseInt(document.getElementById('new-exam-dur').value)||150,questions:parseInt(document.getElementById('new-exam-q').value)||75,passing:parseInt(document.getElementById('new-exam-pass').value)||70});
+  closeModal('createExamModal');
+  document.getElementById('new-exam-title').value='';
+  renderAdminExams();
+  showToast('Exam created',title,'success');
+}
+function renderAdminQList(){
+  const el=document.getElementById('admin-q-list');
+  if(!el)return;
+  el.innerHTML=questions.map(q=>`<div class="q-item"><div class="q-cat"><span class="badge badge-accent" style="font-size:10px">${q.cat}</span><span class="badge badge-amber" style="font-size:10px">${q.diff}</span></div><div class="q-text">${q.text}</div></div>`).join('');
+}
+function deleteUser(btn,name){
+  if(confirm('Delete '+name+'?')){btn.closest('tr').remove();showToast('User deleted',name,'error');addLog('WARN','User deleted: '+name);}}
+function addUser(){
+  const name=document.getElementById('new-user-name').value.trim();
+  const email=document.getElementById('new-user-email').value.trim();
+  const role=document.getElementById('new-user-role').value;
+  if(!name||!email){showToast('Error','Name and email required','error');return;}
+  const tbody=document.getElementById('users-tbody');
+  const colors={Admin:'amber',Assessor:'accent',Viewer:'purple'};
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${name}</td><td>${email}</td><td><span class="badge badge-${colors[role]||'accent'}">${role}</span></td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-danger btn-sm" onclick="deleteUser(this,'${name}')">Delete</button></td>`;
+  tbody.appendChild(tr);
+  closeModal('addUserModal');
+  document.getElementById('new-user-name').value='';document.getElementById('new-user-email').value='';
+  showToast('User added',name+' ('+role+')','success');
+  addLog('INFO','New user created: '+email+' ('+role+')');
+}
+function exportCSV(){
+  const rows=[['Name','Email','Role','Status'],['Arvind Kumar','107adregt@gmail.com','Admin','Active'],['Alice Roberts','alice@test.com','Assessor','Active'],['Bob Martin','bob@test.com','Viewer','Active']];
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='aihub_export.csv';a.click();
+  showToast('CSV Exported','File downloaded','success');
+}
+
+// ========== MODALS ==========
+function openModal(id){document.getElementById(id).classList.remove('hidden');}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden');});});
+
+// ========== MEETINGS ==========
+function createMeeting(type){
+  const title=document.getElementById('mtg-title').value||'New Meeting';
+  const id='MTG-'+Date.now().toString().slice(-4);
+  closeModal('scheduleModal');
+  if(type==='now'){joinCall(id,title);}
+  else{showToast('Link sent','Meeting link emailed to participants','success');}
+  addLog('INFO','Meeting created: '+title);
+}
+function copyLink(id){
+  copyToClipboard('https://aihub.platform/join/'+id+'?enc=aes256');
+  showToast('Link copied','Encrypted meeting link copied to clipboard','success');
+}
+
+// ========== UTILS ==========
+function copyToClipboard(text){
+  if(navigator.clipboard){navigator.clipboard.writeText(text).catch(()=>{});}
+  showToast('Copied','','success');
+}
+function showToast(title,msg,type='info'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-title').textContent=title;
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast '+(type||'info')+' show';
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.querySelectorAll('.toggle').forEach(t=>{t.addEventListener('click',function(){this.classList.toggle('on');});});
+
+// Init exam date
+document.getElementById('mtg-date').value=new Date().toISOString().split('T')[0];
+
+// Auto-start call timer display
+document.getElementById('call-timer').textContent='00:00:00';
+</script>
+</body>
+</html>
